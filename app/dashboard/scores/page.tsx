@@ -242,7 +242,7 @@ export default function ScoresPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
-            <div className="p-2 bg-blue-50 rounded-xl">
+            <div className="p-2 bg-blue-50 rounded">
               <Trophy size={22} className="text-blue-600" />
             </div>
             My Scores
@@ -255,8 +255,8 @@ export default function ScoresPage() {
 
       {/* Empty State */}
       {history.length === 0 && (
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-12 flex flex-col items-center text-center">
-          <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-4">
+        <div className="bg-white rounded border border-gray-100 shadow-sm p-12 flex flex-col items-center text-center">
+          <div className="w-16 h-16 bg-slate-50 rounded flex items-center justify-center mb-4">
             <FileX2 size={32} className="text-slate-300" />
           </div>
           <h3 className="text-lg font-bold text-slate-700 mb-2">
@@ -280,7 +280,7 @@ export default function ScoresPage() {
           return (
             <div
               key={item.id}
-              className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden transition-all hover:shadow-md"
+              className="bg-white rounded border border-gray-100 shadow-sm overflow-hidden transition-all hover:shadow-md"
             >
               {/* Summary Row */}
               <button
@@ -341,7 +341,7 @@ export default function ScoresPage() {
               >
                 <div className="px-6 pb-6 pt-2 border-t border-gray-50">
                   {/* Estimated Score Banner */}
-                  <div className="bg-blue-50/50 border-2 border-blue-100 rounded-2xl p-5 flex flex-col items-center mb-6 relative overflow-hidden">
+                  <div className="bg-blue-50/50 border-2 border-blue-100 rounded p-5 flex flex-col items-center mb-6 relative overflow-hidden">
                     <div className="absolute top-0 right-0 p-3 opacity-10">
                       <Trophy size={80} />
                     </div>
@@ -370,12 +370,12 @@ export default function ScoresPage() {
                       return (
                         <div
                           key={idx}
-                          className={`${color.bg} border ${color.border} rounded-xl p-4 relative overflow-hidden`}
+                          className={`${color.bg} border ${color.border} rounded p-4 relative overflow-hidden`}
                         >
                           {/* Section Header */}
                           <div className="flex items-center gap-2 mb-3 relative z-10">
                             <div
-                              className={`p-1.5 bg-white rounded-lg shadow-sm ${color.text}`}
+                              className={`p-1.5 bg-white rounded shadow-sm ${color.text}`}
                             >
                               {getSectionIcon(section.title)}
                             </div>
@@ -418,7 +418,7 @@ export default function ScoresPage() {
                           const url = certificationService.getDownloadUrl(certScores[item.id].id);
                           window.open(url, '_blank');
                         }}
-                        className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold text-sm rounded-xl shadow-lg shadow-blue-200/50 transition-all active:scale-[0.98] mx-auto"
+                        className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold text-sm rounded shadow-lg shadow-blue-200/50 transition-all active:scale-[0.98] mx-auto"
                       >
                         <Download size={16} />
                         Download Certificate

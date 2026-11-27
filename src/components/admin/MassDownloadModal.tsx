@@ -263,11 +263,11 @@ export function MassDownloadModal({ isOpen, onClose, exams }: MassDownloadModalP
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-2xl bg-white shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-lg rounded bg-white shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
           <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-violet-50 p-2 text-violet-600">
+            <div className="rounded bg-violet-50 p-2 text-violet-600">
               <Archive size={18} />
             </div>
             <h2 className="text-lg font-bold text-slate-800">Export Sertifikat Massal</h2>
@@ -275,7 +275,7 @@ export function MassDownloadModal({ isOpen, onClose, exams }: MassDownloadModalP
           <button
             onClick={onClose}
             disabled={isRunning}
-            className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="rounded p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <X size={20} />
           </button>
@@ -292,7 +292,7 @@ export function MassDownloadModal({ isOpen, onClose, exams }: MassDownloadModalP
                   value={examId}
                   onChange={(e) => setExamId(e.target.value)}
                   disabled={state.kind === 'triggering'}
-                  className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-blue-500 outline-none transition-colors disabled:opacity-50"
+                  className="w-full rounded border border-slate-200 px-4 py-3 text-sm focus:border-blue-500 outline-none transition-colors disabled:opacity-50"
                 >
                   <option value="" disabled>-- Pilih Ujian --</option>
                   {exams.map(([id, title]) => (
@@ -300,7 +300,7 @@ export function MassDownloadModal({ isOpen, onClose, exams }: MassDownloadModalP
                   ))}
                 </select>
               </div>
-              <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+              <div className="rounded border border-amber-200 bg-amber-50 p-4">
                 <p className="text-xs text-amber-800">
                   <strong>Catatan:</strong> Proses ini akan membuat sertifikat PDF untuk semua peserta ujian terpilih,
                   mengarsipkannya ke file ZIP, dan menyediakan link download yang berlaku selama 1 jam.
@@ -341,7 +341,7 @@ export function MassDownloadModal({ isOpen, onClose, exams }: MassDownloadModalP
 
               {/* Current item being processed */}
               {state.current && state.phase === 'generating' && (
-                <div className="rounded-xl border border-blue-100 bg-blue-50 p-4">
+                <div className="rounded border border-blue-100 bg-blue-50 p-4">
                   <p className="text-xs font-bold text-blue-700">Sedang memproses:</p>
                   <p className="mt-1 text-sm text-blue-900">
                     {state.current.user?.fullName ?? `User #${state.current.userId}`}
@@ -368,7 +368,7 @@ export function MassDownloadModal({ isOpen, onClose, exams }: MassDownloadModalP
               </div>
 
               {/* Expiry countdown */}
-              <div className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-sm ${
+              <div className={`flex items-center justify-center gap-2 rounded border p-3 text-sm ${
                 isExpired
                   ? 'border-red-200 bg-red-50 text-red-700'
                   : 'border-slate-200 bg-slate-50 text-slate-600'
@@ -384,7 +384,7 @@ export function MassDownloadModal({ isOpen, onClose, exams }: MassDownloadModalP
                 <button
                   disabled={downloadBusy || isExpired}
                   onClick={() => void handleDownload()}
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="inline-flex items-center gap-2 rounded bg-emerald-500 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   {downloadBusy ? (
                     <Loader2 size={16} className="animate-spin" />
@@ -395,7 +395,7 @@ export function MassDownloadModal({ isOpen, onClose, exams }: MassDownloadModalP
                 </button>
 
                 {downloadError && (
-                  <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                  <div className="flex items-start gap-2 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
                     <AlertTriangle size={16} className="mt-0.5 shrink-0" />
                     <p>{downloadError}</p>
                   </div>
@@ -416,13 +416,13 @@ export function MassDownloadModal({ isOpen, onClose, exams }: MassDownloadModalP
                 <AlertTriangle size={48} className="mx-auto mb-4 text-red-500" />
                 <h3 className="text-lg font-bold text-slate-800">Export Gagal</h3>
               </div>
-              <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+              <div className="rounded border border-red-200 bg-red-50 p-4 text-sm text-red-700">
                 {state.message}
               </div>
               <div className="text-center">
                 <button
                   onClick={() => setState({ kind: 'idle' })}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50 transition-colors"
+                  className="inline-flex items-center gap-2 rounded border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50 transition-colors"
                 >
                   <RefreshCw size={16} />
                   Coba Lagi
@@ -438,7 +438,7 @@ export function MassDownloadModal({ isOpen, onClose, exams }: MassDownloadModalP
             <button
               onClick={() => void startExport()}
               disabled={!examId || state.kind === 'triggering'}
-              className="inline-flex items-center gap-2 rounded-xl bg-violet-500 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-violet-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="inline-flex items-center gap-2 rounded bg-violet-500 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-violet-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {state.kind === 'triggering' ? (
                 <>

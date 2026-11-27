@@ -71,7 +71,7 @@ function SimpleAudioPlayer({ src, label, playbackKey }: { src: string; label: st
     <button
       onClick={togglePlay}
       disabled={hasPlayed && !startedHere}
-      className="flex items-center gap-3 px-5 py-3 rounded-2xl border border-blue-100 bg-blue-50/50 hover:bg-blue-50 transition-all text-left disabled:border-slate-200 disabled:bg-slate-50 disabled:cursor-not-allowed"
+      className="flex items-center gap-3 px-5 py-3 rounded border border-blue-100 bg-blue-50/50 hover:bg-blue-50 transition-all text-left disabled:border-slate-200 disabled:bg-slate-50 disabled:cursor-not-allowed"
     >
       <div className="w-10 h-10 bg-blue-500 text-white rounded-full flex items-center justify-center flex-shrink-0 shadow-md shadow-blue-200">
         {hasPlayed && !startedHere ? <Lock size={18} /> : isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" className="ml-0.5" />}
@@ -156,7 +156,7 @@ export default function EssayQuestionDisplay({ question, currentIndex, onNext, o
         {/* Writing Area */}
         <div className="relative mb-6 flex-1 flex flex-col min-h-[250px]">
           <textarea
-            className="w-full flex-1 p-6 rounded-2xl border-2 border-blue-100 focus:border-blue-400 focus:ring-4 focus:ring-blue-50 transition-all outline-none text-slate-600 leading-relaxed resize-none disabled:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full flex-1 p-6 rounded border-2 border-blue-100 focus:border-blue-400 focus:ring-4 focus:ring-blue-50 transition-all outline-none text-slate-600 leading-relaxed resize-none disabled:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
             placeholder="Tulis jawaban Anda di sini..."
             value={text}
             onChange={(e) => setText(e.target.value)}
@@ -170,7 +170,7 @@ export default function EssayQuestionDisplay({ question, currentIndex, onNext, o
             <button
               onClick={onPrev}
               disabled={submitting || disabled}
-              className="px-4 py-2.5 text-xs md:px-8 md:py-4 md:text-base bg-white hover:bg-slate-50 text-slate-600 font-bold rounded-lg md:rounded-2xl border-2 border-slate-200 hover:border-slate-300 transition-all active:scale-95 disabled:opacity-50"
+              className="px-4 py-2.5 text-xs md:px-8 md:py-4 md:text-base bg-white hover:bg-slate-50 text-slate-600 font-bold rounded md:rounded border-2 border-slate-200 hover:border-slate-300 transition-all active:scale-95 disabled:opacity-50"
             >
               ← Previous
             </button>
@@ -180,7 +180,7 @@ export default function EssayQuestionDisplay({ question, currentIndex, onNext, o
           <button
             onClick={handleSubmit}
             disabled={!text.trim() || submitting || disabled}
-            className="px-8 py-2.5 text-xs md:px-16 md:py-4 md:text-base bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-lg md:rounded-2xl shadow-xl shadow-blue-200 transition-all active:scale-95 disabled:bg-slate-300 disabled:active:scale-100"
+            className="px-8 py-2.5 text-xs md:px-16 md:py-4 md:text-base bg-blue-500 hover:bg-blue-600 text-white font-bold rounded md:rounded shadow-xl shadow-blue-200 transition-all active:scale-95 disabled:bg-slate-300 disabled:active:scale-100"
           >
             {submitting ? 'Submitting...' : 'Continue'}
           </button>

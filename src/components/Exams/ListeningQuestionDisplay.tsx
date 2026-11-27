@@ -69,13 +69,13 @@ const AudioPlayer = ({
 
   return (
     <div
-      className={`flex items-center gap-6 p-6 rounded-3xl border transition-colors ${state.error ? "bg-red-50 border-red-100" : "bg-blue-50/50 border-blue-100"}`}
+      className={`flex items-center gap-6 p-6 rounded border transition-colors ${state.error ? "bg-red-50 border-red-100" : "bg-blue-50/50 border-blue-100"}`}
     >
       <AudioElement src={src} audioRef={audioRef} handlers={handlers} />
       <button
         onClick={togglePlay}
         disabled={isDisabled}
-        className={`w-16 h-16 rounded-full flex items-center justify-center transition-all shadow-lg ${state.error ? "bg-slate-300 cursor-not-allowed" : "bg-blue-500 text-white hover:bg-blue-600 hover:scale-105 shadow-blue-200"}`}
+        className={`w-16 h-16 rounded flex items-center justify-center transition-all shadow-lg ${state.error ? "bg-slate-300 cursor-not-allowed" : "bg-blue-500 text-white hover:bg-blue-600 hover:scale-105 shadow-blue-200"}`}
       >
         {state.error ? (
           <AlertCircle />
@@ -214,7 +214,7 @@ export default function ListeningQuestionDisplay({
               label="Context Player"
             />
           ) : (
-            <div className="p-10 border-2 border-dashed border-slate-100 rounded-3xl flex flex-col items-center justify-center text-slate-400">
+            <div className="p-10 border-2 border-dashed border-slate-100 rounded flex flex-col items-center justify-center text-slate-400">
               <Volume2 size={48} className="mb-4 opacity-20" />
               <p className="text-sm font-medium">No context audio available</p>
             </div>
@@ -243,7 +243,7 @@ export default function ListeningQuestionDisplay({
             {/* Question Audio Player (if exists) */}
             {question.questionAudioUrl && (
               <div
-                className={`mb-10 flex items-center gap-4 p-4 rounded-2xl border shadow-sm w-fit transition-colors shrink-0 ${rightAudio.state.error ? "bg-red-50 border-red-100" : rightAudio.state.hasPlayed ? "bg-slate-50 border-slate-200" : "bg-white border-slate-100"}`}
+                className={`mb-10 flex items-center gap-4 p-4 rounded border shadow-sm w-fit transition-colors shrink-0 ${rightAudio.state.error ? "bg-red-50 border-red-100" : rightAudio.state.hasPlayed ? "bg-slate-50 border-slate-200" : "bg-white border-slate-100"}`}
               >
                 <AudioElement
                   src={rightSrc}
@@ -253,7 +253,7 @@ export default function ListeningQuestionDisplay({
                 <button
                   onClick={rightAudio.togglePlay}
                   disabled={rightAudio.state.error || rightAudio.state.hasPlayed}
-                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${rightAudio.state.error ? "bg-red-100 text-red-500 cursor-not-allowed" : rightAudio.state.hasPlayed ? "bg-slate-100 text-slate-400 cursor-not-allowed" : "bg-blue-100 text-blue-600 hover:bg-blue-200"}`}
+                  className={`w-10 h-10 rounded flex items-center justify-center transition-colors ${rightAudio.state.error ? "bg-red-100 text-red-500 cursor-not-allowed" : rightAudio.state.hasPlayed ? "bg-slate-100 text-slate-400 cursor-not-allowed" : "bg-blue-100 text-blue-600 hover:bg-blue-200"}`}
                 >
                   {rightAudio.state.error ? (
                     <AlertCircle size={14} />
@@ -282,14 +282,14 @@ export default function ListeningQuestionDisplay({
               {loading ? (
                 <div className="animate-pulse space-y-4">
                   {[1, 2, 3, 4].map((i) => (
-                    <div key={i} className="h-[56px] w-full bg-slate-100/70 rounded-2xl" />
+                    <div key={i} className="h-[56px] w-full bg-slate-100/70 rounded" />
                   ))}
                 </div>
               ) : (
                 options.map((option) => (
                   <label
                     key={option.id}
-                    className={`flex items-center gap-4 py-3 px-4 rounded-2xl border-2 cursor-pointer transition-all duration-200 ${selectedOption === option.id
+                    className={`flex items-center gap-4 py-3 px-4 rounded border-2 cursor-pointer transition-all duration-200 ${selectedOption === option.id
                       ? "border-blue-500 bg-blue-500 text-white shadow-lg shadow-blue-100"
                       : "border-slate-100 bg-white text-slate-600 hover:border-blue-200 hover:bg-slate-50"
                       }`}
@@ -330,7 +330,7 @@ export default function ListeningQuestionDisplay({
               {onPrev ? (
                 <button
                   onClick={onPrev}
-                  className="px-4 py-2.5 text-xs md:px-8 md:py-4 md:text-base bg-white hover:bg-slate-50 text-slate-600 font-bold rounded-lg md:rounded-2xl border-2 border-slate-200 hover:border-slate-300 transition-all active:scale-95"
+                  className="px-4 py-2.5 text-xs md:px-8 md:py-4 md:text-base bg-white hover:bg-slate-50 text-slate-600 font-bold rounded md:rounded border-2 border-slate-200 hover:border-slate-300 transition-all active:scale-95"
                 >
                   ← Previous
                 </button>
@@ -342,7 +342,7 @@ export default function ListeningQuestionDisplay({
                 disabled={
                   !selectedOption || submitting || loading || disabled
                 }
-                className="px-8 py-2.5 text-xs md:px-16 md:py-4 md:text-base bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-lg md:rounded-2xl shadow-xl shadow-blue-200 transition-all active:scale-95 disabled:bg-slate-300 disabled:active:scale-100"
+                className="px-8 py-2.5 text-xs md:px-16 md:py-4 md:text-base bg-blue-500 hover:bg-blue-600 text-white font-bold rounded md:rounded shadow-xl shadow-blue-200 transition-all active:scale-95 disabled:bg-slate-300 disabled:active:scale-100"
               >
                 {submitting ? "Submitting..." : "Continue"}
               </button>

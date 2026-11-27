@@ -173,7 +173,7 @@ export function EditCertificationScoreModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded bg-white shadow-2xl">
         <div className="flex items-start justify-between border-b border-slate-100 px-6 py-4">
           <div>
             <h2 className="text-lg font-bold text-slate-800">Edit Nilai Sertifikasi</h2>
@@ -186,7 +186,7 @@ export function EditCertificationScoreModal({
             onClick={onClose}
             disabled={isSaving}
             aria-label="Tutup modal"
-            className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 disabled:opacity-50"
+            className="rounded p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 disabled:opacity-50"
           >
             <X size={20} />
           </button>
@@ -201,7 +201,7 @@ export function EditCertificationScoreModal({
               </p>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {sections.map((section) => (
-                  <label key={section.sectionId} className="rounded-xl border border-slate-200 p-4">
+                  <label key={section.sectionId} className="rounded border border-slate-200 p-4">
                     <span className="block text-xs font-bold text-slate-700">{section.sectionName}</span>
                     <span className="mt-1 block text-[11px] text-slate-400">
                       Nilai otomatis: {Number.isFinite(Number(section.scaledScore)) ? Number(section.scaledScore).toFixed(1) : "—"}
@@ -219,7 +219,7 @@ export function EditCertificationScoreModal({
                         }))
                       }
                       placeholder="Nilai override"
-                      className="mt-3 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                      className="mt-3 w-full rounded border border-slate-200 px-3 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                     />
                   </label>
                 ))}
@@ -234,7 +234,7 @@ export function EditCertificationScoreModal({
               {definitions.length ? (
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   {definitions.map((definition) => (
-                    <label key={definition.id} className="rounded-xl border border-slate-200 p-4">
+                    <label key={definition.id} className="rounded border border-slate-200 p-4">
                       <span className="block text-xs font-bold text-slate-700">{definition.scoreName}</span>
                       <span className="mt-1 block text-[11px] text-slate-400">Bobot: {definition.weight}</span>
                       <input
@@ -250,20 +250,20 @@ export function EditCertificationScoreModal({
                           }))
                         }
                         placeholder="Nilai tambahan"
-                        className="mt-3 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                        className="mt-3 w-full rounded border border-slate-200 px-3 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                       />
                     </label>
                   ))}
                 </div>
               ) : (
-                <p className="mt-4 rounded-xl bg-slate-50 p-4 text-xs text-slate-500">
+                <p className="mt-4 rounded bg-slate-50 p-4 text-xs text-slate-500">
                   Belum ada definisi nilai tambahan.
                 </p>
               )}
             </div>
 
             {(formError || error) && (
-              <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+              <div className="flex items-start gap-2 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
                 <AlertTriangle size={17} className="mt-0.5 shrink-0" />
                 <p>{formError || error}</p>
               </div>
@@ -275,14 +275,14 @@ export function EditCertificationScoreModal({
               type="button"
               onClick={onClose}
               disabled={isSaving}
-              className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+              className="rounded border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={isSaving || !hasChanges}
-              className="flex items-center justify-center gap-2 rounded-xl bg-blue-500 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center justify-center gap-2 rounded bg-blue-500 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isSaving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
               {isSaving ? "Menyimpan..." : "Simpan Nilai"}

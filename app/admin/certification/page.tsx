@@ -479,7 +479,7 @@ export default function CertificationPage() {
     <div className="space-y-5">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div className="flex gap-3">
-          <div className="rounded-xl bg-blue-50 p-2 text-blue-600">
+          <div className="rounded bg-blue-50 p-2 text-blue-600">
             <Award size={22} />
           </div>
           <div>
@@ -495,7 +495,7 @@ export default function CertificationPage() {
           <button
             disabled={loading || !exams.length}
             onClick={() => setIsManualScoreOpen(true)}
-            className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-bold text-emerald-700 shadow-sm hover:bg-emerald-100 disabled:opacity-50"
+            className="flex items-center gap-2 rounded border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-bold text-emerald-700 shadow-sm hover:bg-emerald-100 disabled:opacity-50"
           >
             <UserPlus size={16} />
             Entri Manual
@@ -503,7 +503,7 @@ export default function CertificationPage() {
           <button
             disabled={bulkMailing || loading || !rows.length}
             onClick={() => void sendBulkEmail()}
-            className="flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-bold text-blue-700 shadow-sm hover:bg-blue-100 disabled:opacity-50"
+            className="flex items-center gap-2 rounded border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-bold text-blue-700 shadow-sm hover:bg-blue-100 disabled:opacity-50"
           >
             {bulkMailing ? (
               <Loader2 size={16} className="animate-spin" />
@@ -515,7 +515,7 @@ export default function CertificationPage() {
           <button
             disabled={loading || !exams.length}
             onClick={() => setIsMassDownloadOpen(true)}
-            className="flex items-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-4 py-2.5 text-sm font-bold text-violet-700 shadow-sm hover:bg-violet-100 disabled:opacity-50"
+            className="flex items-center gap-2 rounded border border-violet-200 bg-violet-50 px-4 py-2.5 text-sm font-bold text-violet-700 shadow-sm hover:bg-violet-100 disabled:opacity-50"
           >
             <Archive size={16} />
             Export PDF Massal
@@ -523,7 +523,7 @@ export default function CertificationPage() {
           <button
             disabled={excelLoading}
             onClick={() => setIsImportModalOpen(true)}
-            className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50 disabled:opacity-50"
+            className="flex items-center gap-2 rounded border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50 disabled:opacity-50"
           >
             <Upload size={16} />
             Import Excel
@@ -531,7 +531,7 @@ export default function CertificationPage() {
           <button
             disabled={excelLoading || !rows.length}
             onClick={() => void exportExcel()}
-            className="flex items-center gap-2 rounded-xl bg-blue-500 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-600 disabled:opacity-50"
+            className="flex items-center gap-2 rounded bg-blue-500 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-600 disabled:opacity-50"
           >
             {excelLoading ? (
               <Loader2 size={16} className="animate-spin" />
@@ -543,19 +543,19 @@ export default function CertificationPage() {
         </div>
       </div>
       {error && (
-        <div className="whitespace-pre-line flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+        <div className="whitespace-pre-line flex items-start gap-2 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
           <AlertTriangle size={17} className="mt-0.5 shrink-0" />
           {error}
         </div>
       )}
       {success && (
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700">
+        <div className="flex items-center gap-2 rounded border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700">
           <CheckCircle2 size={17} />
           {success}
         </div>
       )}
       <div
-        className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-[1fr_1fr] md:items-end"
+        className="grid gap-3 rounded border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-[1fr_1fr] md:items-end"
       >
         <label className="text-xs font-bold text-slate-700">
           Cari berdasarkan Nama atau NIM
@@ -565,7 +565,7 @@ export default function CertificationPage() {
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Ketik nama atau NIM..."
-              className="w-full rounded-xl border border-slate-200 py-3 pl-10 pr-4 text-sm font-normal outline-none placeholder:text-slate-300 focus:border-blue-400"
+              className="w-full rounded border border-slate-200 py-3 pl-10 pr-4 text-sm font-normal outline-none placeholder:text-slate-300 focus:border-blue-400"
             />
           </div>
         </label>
@@ -574,7 +574,7 @@ export default function CertificationPage() {
           <select
             value={examFilter}
             onChange={(event) => setExamFilter(event.target.value)}
-            className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-normal outline-none focus:border-blue-400"
+            className="mt-2 w-full rounded border border-slate-200 px-4 py-3 text-sm font-normal outline-none focus:border-blue-400"
           >
             {exams.map(([id, title]) => (
               <option key={id} value={id}>
@@ -584,7 +584,7 @@ export default function CertificationPage() {
           </select>
         </label>
       </div>
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded border border-slate-200 bg-white shadow-sm">
         {loading ? (
           <div className="flex items-center justify-center gap-2 p-16 text-sm text-slate-500">
             <Loader2 className="animate-spin" />
@@ -599,7 +599,7 @@ export default function CertificationPage() {
             <div
               ref={topTableScrollRef}
               aria-label="Scrollbar tabel nilai"
-              className="mb-2 h-4 overflow-x-auto overflow-y-hidden rounded-lg bg-slate-50 [scrollbar-color:#94a3b8_transparent]"
+              className="mb-2 h-4 overflow-x-auto overflow-y-hidden rounded bg-slate-50 [scrollbar-color:#94a3b8_transparent]"
             >
               <div
                 ref={topTableScrollContentRef}
@@ -708,7 +708,7 @@ export default function CertificationPage() {
                       </td>
                     ))}
                     <td className="px-5 py-4 text-center">
-                      <span className="rounded-lg bg-emerald-50 px-3 py-2 font-black text-emerald-700">
+                      <span className="rounded bg-emerald-50 px-3 py-2 font-black text-emerald-700">
                         {shown(score.totalScore)}
                       </span>
                     </td>

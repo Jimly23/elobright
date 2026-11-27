@@ -85,7 +85,7 @@ export default function FinishTestPage() {
       {/* Main Content Area */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center p-6 mt-8">
         {error ? (
-          <div className="w-full max-w-lg bg-white/80 backdrop-blur-xl rounded-[32px] shadow-2xl p-10 text-center border border-white">
+          <div className="w-full max-w-lg bg-white/80 backdrop-blur-xl rounded shadow-2xl p-10 text-center border border-white">
             <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6 text-red-500">
               <span className="text-4xl font-bold">!</span>
             </div>
@@ -93,13 +93,13 @@ export default function FinishTestPage() {
             <p className="text-slate-500 mb-8">{error}</p>
             <button 
               onClick={() => router.push('/')}
-              className="px-10 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl shadow-xl transition-all"
+              className="px-10 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded shadow-xl transition-all"
             >
               Return Home
             </button>
           </div>
         ) : (
-          <div className="w-full max-w-2xl bg-white/80 backdrop-blur-2xl rounded-[40px] shadow-2xl shadow-blue-900/10 p-10 md:p-14 border border-white text-center transform transition-all duration-700 hover:scale-[1.01]">
+          <div className="w-full max-w-2xl bg-white/80 backdrop-blur-2xl rounded shadow-2xl shadow-blue-900/10 p-10 md:p-14 border border-white text-center transform transition-all duration-700 hover:scale-[1.01]">
             
             <div className="relative inline-block mb-8">
               <div className="w-24 h-24 bg-gradient-to-tr from-green-400 to-emerald-500 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30 animate-bounce-slow">
@@ -118,7 +118,7 @@ export default function FinishTestPage() {
             </p>
 
             {/* Score Card */}
-            <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-8 mb-10 text-white relative overflow-hidden shadow-2xl border border-slate-700">
+            <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded p-8 mb-10 text-white relative overflow-hidden shadow-2xl border border-slate-700">
               <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 rounded-full blur-3xl" />
               <div className="absolute bottom-0 left-0 w-32 h-32 bg-purple-500/20 rounded-full blur-3xl" />
               
@@ -154,13 +154,13 @@ export default function FinishTestPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button 
                 onClick={() => router.push('/dashboard')}
-                className="px-8 py-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition-all shadow-sm flex items-center justify-center gap-2"
+                className="px-8 py-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded transition-all shadow-sm flex items-center justify-center gap-2"
               >
                 View Dashboard
               </button>
               <button 
                 onClick={() => router.push('/')}
-                className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl transition-all shadow-xl shadow-blue-500/30 flex items-center justify-center gap-2 group"
+                className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded transition-all shadow-xl shadow-blue-500/30 flex items-center justify-center gap-2 group"
               >
                 Back to Home
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />

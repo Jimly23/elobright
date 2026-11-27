@@ -126,19 +126,19 @@ export default function UserDashboard() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-2">
+        <div className="bg-white p-6 rounded shadow-sm border border-gray-100 flex flex-col gap-2">
           <span className="text-gray-500 text-sm font-medium">Exams Taken</span>
           <span className="text-3xl font-bold text-gray-900">{totalExams}</span>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-2">
+        <div className="bg-white p-6 rounded shadow-sm border border-gray-100 flex flex-col gap-2">
           <span className="text-gray-500 text-sm font-medium">Latest Score</span>
           <span className="text-3xl font-bold text-gray-900">
             {latestExam ? latestExam.totalScore : "—"}
           </span>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-2">
+        <div className="bg-white p-6 rounded shadow-sm border border-gray-100 flex flex-col gap-2">
           <span className="text-gray-500 text-sm font-medium">Sections Under Review</span>
           <span className="text-3xl font-bold text-gray-900">
             {latestExam
@@ -150,11 +150,11 @@ export default function UserDashboard() {
 
       {/* Latest Exam Result Card — styled like the finish page */}
       {latestExam ? (
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="bg-white rounded shadow-sm border border-gray-100 overflow-hidden">
           {/* Header */}
           <div className="px-6 py-5 border-b border-gray-50 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-green-50 rounded-xl">
+              <div className="p-2 bg-green-50 rounded">
                 <CheckCircle2 size={20} className="text-green-500" />
               </div>
               <div>
@@ -187,7 +187,7 @@ export default function UserDashboard() {
 
           <div className="p-6">
             {/* Total Score Highlight */}
-            <div className="bg-blue-50/50 border-2 border-blue-100 rounded-2xl p-5 flex flex-col items-center mb-6 relative overflow-hidden">
+            <div className="bg-blue-50/50 border-2 border-blue-100 rounded p-5 flex flex-col items-center mb-6 relative overflow-hidden">
               <div className="absolute top-0 right-0 p-3 opacity-10">
                 <Trophy size={80} />
               </div>
@@ -241,11 +241,11 @@ export default function UserDashboard() {
                 return (
                   <div
                     key={idx}
-                    className={`${color.bg} border ${color.border} rounded-xl p-4`}
+                    className={`${color.bg} border ${color.border} rounded p-4`}
                   >
                     <div className="flex items-center gap-2 mb-3">
                       <div
-                        className={`p-1.5 bg-white rounded-lg shadow-sm ${color.text}`}
+                        className={`p-1.5 bg-white rounded shadow-sm ${color.text}`}
                       >
                         {getSectionIcon(section.title)}
                       </div>
@@ -278,7 +278,7 @@ export default function UserDashboard() {
           </div>
         </div>
       ) : (
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 min-h-[300px]">
+        <div className="bg-white rounded shadow-sm border border-gray-100 p-6 min-h-[300px]">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">
             Recent Activity
           </h3>

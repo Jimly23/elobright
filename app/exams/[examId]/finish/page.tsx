@@ -86,9 +86,9 @@ export default function ExamFinishPage() {
 
       {/* Header / Logo */}
       <header className="absolute top-8 left-8 z-20">
-        <div className="w-10 h-10 bg-white p-1 rounded-xl flex items-center justify-center shadow-lg shadow-blue-200">
+        <div className="w-10 h-10 bg-white p-1 rounded flex items-center justify-center shadow-lg shadow-blue-200">
           <Image
-            src={"/logo/logo-icon.jpg"}
+            src={"/logo/logo-new-fix.jpeg"}
             width={100}
             height={100}
             alt="logo"

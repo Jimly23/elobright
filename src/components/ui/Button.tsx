@@ -17,12 +17,12 @@ const variantStyles = {
 };
 
 const sizeStyles = {
-  sm: "px-4 py-1.5 text-sm rounded-lg",
+  sm: "px-4 py-1.5 text-sm rounded",
   // The exact sizing requested by the user from Navbar.tsx
-  md: "px-6 py-2 text-[15px] rounded-xl", 
-  lg: "px-10 py-4 text-base rounded-2xl",
-  icon: "p-2 rounded-lg", // specific for icon-only buttons
-  iconLg: "w-16 h-16 rounded-full flex items-center justify-center shadow-lg"
+  md: "px-6 py-2 text-[15px] rounded", 
+  lg: "px-10 py-4 text-base rounded",
+  icon: "p-2 rounded", // specific for icon-only buttons
+  iconLg: "w-16 h-16 rounded flex items-center justify-center shadow-lg"
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

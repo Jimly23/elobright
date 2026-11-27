@@ -127,7 +127,7 @@ export default function Page() {
       />
 
       <main className="relative z-10 mt-20 flex-1 flex flex-col items-center justify-center p-6">
-        <div className="w-full max-w-2xl bg-white rounded-[32px] shadow-2xl shadow-blue-200/40 p-8 md:p-16 border border-slate-50">
+        <div className="w-full max-w-2xl bg-white rounded shadow-2xl shadow-blue-200/40 p-8 md:p-16 border border-slate-50">
           
           <div className="mb-5">
             <span className="bg-blue-50 text-blue-500 text-[11px] font-black px-4 py-2 rounded-full uppercase tracking-[0.15em] border border-blue-100">
@@ -142,7 +142,7 @@ export default function Page() {
             {!loading && options.map((option) => (
               <label
                 key={option.id}
-                className={`flex items-center gap-4 py-3 px-4 rounded-2xl border-2 cursor-pointer transition-all duration-200 ${
+                className={`flex items-center gap-4 py-3 px-4 rounded border-2 cursor-pointer transition-all duration-200 ${
                   selectedOption === option.id
                     ? 'border-blue-500 bg-blue-500 text-white shadow-lg shadow-blue-100'
                     : 'border-slate-100 bg-white text-slate-600 hover:border-blue-200 hover:bg-slate-50'
@@ -173,7 +173,7 @@ export default function Page() {
             <button 
               onClick={handleContinue}
               disabled={!selectedOption || submitting}
-              className="px-16 py-4 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-2xl shadow-xl shadow-blue-200 transition-all active:scale-95 disabled:bg-slate-300 disabled:active:scale-100"
+              className="px-16 py-4 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded shadow-xl shadow-blue-200 transition-all active:scale-95 disabled:bg-slate-300 disabled:active:scale-100"
             >
               {submitting ? 'Submitting...' : 'Continue'}
             </button>

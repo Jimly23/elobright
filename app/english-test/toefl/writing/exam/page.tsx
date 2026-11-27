@@ -110,7 +110,7 @@ export default function WritingTestPage() {
 
       {/* Main Content Area */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center p-6">
-        <div className="w-full max-w-4xl bg-white rounded-[32px] shadow-2xl shadow-blue-200/40 p-8 md:p-16 border border-slate-50">
+        <div className="w-full max-w-4xl bg-white rounded shadow-2xl shadow-blue-200/40 p-8 md:p-16 border border-slate-50">
           
           {/* Question Badge */}
           <div className="flex justify-center mb-10">
@@ -127,7 +127,7 @@ export default function WritingTestPage() {
           {/* Writing Area */}
           <div className="relative mb-6">
             <textarea
-              className="w-full h-64 p-6 rounded-2xl border-2 border-blue-100 focus:border-blue-400 focus:ring-4 focus:ring-blue-50 transition-all outline-none text-slate-600 leading-relaxed resize-none"
+              className="w-full h-64 p-6 rounded border-2 border-blue-100 focus:border-blue-400 focus:ring-4 focus:ring-blue-50 transition-all outline-none text-slate-600 leading-relaxed resize-none"
               placeholder="Start writing your answer here..."
               value={text}
               onChange={(e) => setText(e.target.value)}
@@ -155,7 +155,7 @@ export default function WritingTestPage() {
             <button 
               onClick={handleContinue}
               disabled={!text.trim() || submitting || questions.length === 0}
-              className="px-16 py-4 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-2xl shadow-xl shadow-blue-200 transition-all active:scale-95 disabled:bg-slate-300 disabled:active:scale-100"
+              className="px-16 py-4 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded shadow-xl shadow-blue-200 transition-all active:scale-95 disabled:bg-slate-300 disabled:active:scale-100"
             >
               {submitting ? 'Submitting...' : 'Continue'}
             </button>

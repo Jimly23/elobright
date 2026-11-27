@@ -10,25 +10,36 @@ import { ESSAY_PRACTICE_ROUTES } from '@/src/constants/essayPractice';
 import { examService } from '../api/exam';
 import CryptoJS from 'crypto-js';
 
-const navLinks = [
+type NavSubmenu = { name: string; href: string };
+type NavGroup = { title: string; items: NavSubmenu[] };
+type NavLink = {
+  name: string;
+  href: string;
+  hasDropdown: boolean;
+  groups?: NavGroup[];
+  submenus?: NavSubmenu[];
+};
+
+const practiceTestSubmenus: NavSubmenu[] = [
+  { name: 'TOEFL', href: '/english-test/toefl' },
+  { name: 'IELTS', href: '/english-test/ielts' },
+  { name: 'Essay Practice', href: ESSAY_PRACTICE_ROUTES.start },
+];
+
+const certificationSubmenus: NavSubmenu[] = [
+  { name: 'English Certification Test', href: '/sertification/english-test' },
+  { name: 'English Level', href: '/sertification/english-level' },
+];
+
+const navLinks: NavLink[] = [
   {
     name: 'English Test',
     href: '/sertification/english-test',
     hasDropdown: true,
-    submenus: [
-      { name: 'TOEFL', href: '/english-test/toefl' },
-      { name: 'IELTS', href: '/english-test/ielts' },
-      { name: 'Essay Practice', href: ESSAY_PRACTICE_ROUTES.start }
-    ]
-  },
-  {
-    name: 'Sertification',
-    href: '/sertification/english-test',
-    hasDropdown: true,
-    submenus: [
-      { name: 'English Sertification Test', href: '/sertification/english-test' },
-      { name: 'English Level', href: '/sertification/english-level' }
-    ]
+    groups: [
+      { title: 'Practice Test', items: practiceTestSubmenus },
+      { title: 'Certification', items: certificationSubmenus },
+    ],
   },
   {
     name: 'Learning',
@@ -46,16 +57,23 @@ const navLinks = [
       { name: 'Writing', href: '/learning/writing' },
     ]
   },
+  { name: 'Products', href: '/products', hasDropdown: false },
   { name: 'English Club', href: '/english-club', hasDropdown: false },
   { name: 'About Us', href: '/about', hasDropdown: false },
 ];
+
+const getNavGroups = (link: NavLink): NavGroup[] => {
+  if (link.groups) return link.groups;
+  if (link.submenus) return [{ title: '', items: link.submenus }];
+  return [];
+};
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [examSubmenus, setExamSubmenus] = useState<any[]>(navLinks[0].submenus || []);
+  const [examSubmenus, setExamSubmenus] = useState<NavSubmenu[]>([]);
   const router = useRouter();
 
   useEffect(() => {
@@ -66,7 +84,7 @@ const Navbar = () => {
     examService.getAllExams(token || undefined)
       .then(data => {
         if (Array.isArray(data)) {
-          const newSubmenus = data.map((exam: any) => ({
+          const newSubmenus = data.map((exam: { id: string; title: string }) => ({
             name: exam.title, // Menggunakan title dari response (misal: "TOEFL Practice Exam 1")
             href: `/exams/${exam.id}` // Link ke /exams/[id_examnya]
           }));
@@ -94,9 +112,16 @@ const Navbar = () => {
     }
   }, []);
 
-  const dynamicNavLinks = navLinks.map(link => {
-    if (link.name === 'English Test') {
-      return { ...link, submenus: examSubmenus };
+  const dynamicNavLinks: NavLink[] = navLinks.map((link) => {
+    if (link.name === 'English Test' && link.groups) {
+      return {
+        ...link,
+        groups: link.groups.map((group) =>
+          group.title === 'Practice Test'
+            ? { ...group, items: [...group.items, ...examSubmenus] }
+            : group
+        ),
+      };
     }
     return link;
   });
@@ -139,7 +164,7 @@ const Navbar = () => {
           <div className="w-10 h-10 flex items-center justify-center">
             {/* Ganti dengan Logo SVG Elobright Anda */}
             <Image
-              src="/logo/logo-fixx.png"
+              src="/logo/logo-new-fix.jpeg"
               alt="Logo"
               width={60}
               height={60}
@@ -167,17 +192,29 @@ const Navbar = () => {
             </Link>
 
             {/* Dropdown Menu */}
-            {link.hasDropdown && link.submenus && (
-              <div className="absolute top-full left-0 mt-2 w-64 bg-white border border-gray-100 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden text-sm">
+            {link.hasDropdown && (
+              <div className="absolute top-full left-0 mt-2 w-72 bg-white border border-gray-100 rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden text-sm max-h-[75vh] overflow-y-auto">
                 <div className="py-2">
-                  {link.submenus.map((submenu, index) => (
-                    <Link
-                      key={index}
-                      href={submenu.href}
-                      className="block px-4 py-2.5 text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                  {getNavGroups(link).map((group, groupIndex) => (
+                    <div
+                      key={`${group.title}-${groupIndex}`}
+                      className={groupIndex !== 0 ? 'pt-2 mt-1 border-t border-slate-100' : ''}
                     >
-                      {submenu.name}
-                    </Link>
+                      {group.title && (
+                        <p className="px-4 pt-2 pb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                          {group.title}
+                        </p>
+                      )}
+                      {group.items.map((submenu, index) => (
+                        <Link
+                          key={`${submenu.href}-${index}`}
+                          href={submenu.href}
+                          className="block px-4 py-2.5 text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                        >
+                          {submenu.name}
+                        </Link>
+                      ))}
+                    </div>
                   ))}
                 </div>
               </div>
@@ -261,18 +298,27 @@ const Navbar = () => {
               )}
 
               {/* Mobile Submenu */}
-              {link.hasDropdown && link.submenus && (
-                <div className={`overflow-hidden transition-all duration-300 ${openDropdown === link.name ? "max-h-[500px]" : "max-h-0"}`}>
-                  <div className="flex flex-col pl-4 pb-2 space-y-1">
-                    {link.submenus.map((submenu, index) => (
-                      <Link
-                        key={index}
-                        href={submenu.href}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className="block py-2 text-sm text-slate-600 hover:text-blue-600"
-                      >
-                        {submenu.name}
-                      </Link>
+              {link.hasDropdown && (
+                <div className={`overflow-hidden transition-all duration-300 ${openDropdown === link.name ? "max-h-[70vh] overflow-y-auto" : "max-h-0"}`}>
+                  <div className="flex flex-col pb-2 space-y-1">
+                    {getNavGroups(link).map((group, groupIndex) => (
+                      <div key={`${group.title}-${groupIndex}`} className="flex flex-col">
+                        {group.title && (
+                          <p className="px-4 pt-3 pb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                            {group.title}
+                          </p>
+                        )}
+                        {group.items.map((submenu, index) => (
+                          <Link
+                            key={`${submenu.href}-${index}`}
+                            href={submenu.href}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className="block px-4 py-2 text-sm text-slate-600 hover:text-blue-600"
+                          >
+                            {submenu.name}
+                          </Link>
+                        ))}
+                      </div>
                     ))}
                   </div>
                 </div>

@@ -103,7 +103,7 @@ export default function LikertQuestionDisplay({
                   key={option.value}
                   onClick={() => !disabled && setSelectedValue(option.value)}
                   disabled={disabled}
-                  className={`flex-1 flex flex-col items-center gap-2 py-5 px-3 rounded-2xl border-2 cursor-pointer transition-all duration-300 ${isSelected
+                  className={`flex-1 flex flex-col items-center gap-2 py-5 px-3 rounded border-2 cursor-pointer transition-all duration-300 ${isSelected
                     ? 'border-teal-500 bg-teal-500 text-white shadow-lg shadow-teal-200 scale-[1.05]'
                     : 'border-slate-100 bg-white text-slate-600 hover:border-teal-200 hover:bg-teal-50/50 hover:scale-[1.02]'
                     }`}
@@ -131,7 +131,7 @@ export default function LikertQuestionDisplay({
                   key={option.value}
                   onClick={() => !disabled && setSelectedValue(option.value)}
                   disabled={disabled}
-                  className={`w-full flex items-center gap-4 py-4 px-5 rounded-2xl border-2 cursor-pointer transition-all duration-200 ${isSelected
+                  className={`w-full flex items-center gap-4 py-4 px-5 rounded border-2 cursor-pointer transition-all duration-200 ${isSelected
                     ? 'border-teal-500 bg-teal-500 text-white shadow-lg shadow-teal-200'
                     : 'border-slate-100 bg-white text-slate-600 hover:border-teal-200 hover:bg-teal-50/50'
                     }`}
@@ -155,7 +155,7 @@ export default function LikertQuestionDisplay({
           {onPrev ? (
             <button
               onClick={onPrev}
-              className="px-4 py-2.5 text-xs md:px-8 md:py-4 md:text-base bg-white hover:bg-slate-50 text-slate-600 font-bold rounded-lg md:rounded-2xl border-2 border-slate-200 hover:border-slate-300 transition-all active:scale-95"
+              className="px-4 py-2.5 text-xs md:px-8 md:py-4 md:text-base bg-white hover:bg-slate-50 text-slate-600 font-bold rounded md:rounded border-2 border-slate-200 hover:border-slate-300 transition-all active:scale-95"
             >
               ← Sebelumnya
             </button>
@@ -165,7 +165,7 @@ export default function LikertQuestionDisplay({
           <button
             onClick={handleSubmit}
             disabled={selectedValue === null || submitting || finishing || disabled}
-            className="px-8 py-2.5 text-xs md:px-16 md:py-4 md:text-base bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-lg md:rounded-2xl shadow-xl shadow-teal-200 transition-all active:scale-95 disabled:bg-slate-300 disabled:shadow-none disabled:active:scale-100"
+            className="px-8 py-2.5 text-xs md:px-16 md:py-4 md:text-base bg-teal-500 hover:bg-teal-600 text-white font-bold rounded md:rounded shadow-xl shadow-teal-200 transition-all active:scale-95 disabled:bg-slate-300 disabled:shadow-none disabled:active:scale-100"
           >
             {submitting || finishing
               ? 'Mengirim...'

@@ -22,7 +22,7 @@ export default function QuestionFeaturedResources({ imageUrl, narrativeText }: Q
   return (
     <div className="w-full flex flex-col gap-6 mb-6">
       {imageUrl && (
-        <div className="w-full rounded-2xl overflow-hidden border border-slate-100 shadow-sm bg-slate-50 flex items-center justify-center">
+        <div className="w-full rounded overflow-hidden border border-slate-100 shadow-sm bg-slate-50 flex items-center justify-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={resolveMediaUrl(imageUrl)}
@@ -33,7 +33,7 @@ export default function QuestionFeaturedResources({ imageUrl, narrativeText }: Q
       )}
 
       {narrativeText && (
-        <div className="w-full bg-blue-50/30 border border-blue-100 p-6 rounded-2xl">
+        <div className="w-full bg-blue-50/30 border border-blue-100 p-6 rounded">
           <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed text-sm md:text-base text-left">
             {narrativeText.split('\n').map((paragraph, idx) => (
               paragraph.trim() ? <p key={idx} className="mb-4 last:mb-0 text-left">{paragraph}</p> : null

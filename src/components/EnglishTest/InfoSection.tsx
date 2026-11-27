@@ -53,9 +53,9 @@ export default function InfoSection({
           
           {/* Left Side: Illustration Placeholder */}
           <div className="w-full lg:w-1/2">
-            <div className="relative aspect-square rounded-[40px] bg-gradient-to-br from-blue-400 to-blue-50 overflow-hidden shadow-2xl shadow-blue-100 flex items-center justify-center p-12">
+            <div className="relative aspect-square rounded bg-gradient-to-br from-blue-400 to-blue-50 overflow-hidden shadow-2xl shadow-blue-100 flex items-center justify-center p-12">
               {/* Decorative Paper Elements */}
-              <div className="relative w-full h-full bg-white/40 backdrop-blur-sm rounded-3xl border border-white/50 shadow-inner flex flex-col p-8 space-y-4">
+              <div className="relative w-full h-full bg-white/40 backdrop-blur-sm rounded border border-white/50 shadow-inner flex flex-col p-8 space-y-4">
                 <div className="text-blue-300 italic font-black text-6xl tracking-tighter">{testName}</div>
                 <div className="h-2 w-3/4 bg-blue-100/50 rounded-full" />
                 <div className="h-2 w-full bg-blue-100/50 rounded-full" />

@@ -32,13 +32,13 @@ export default function Page() {
 
       {/* Header / Logo (Konsisten dengan halaman lain) */}
       <header className="absolute top-8 left-8 z-20">
-        <div className="w-10 h-10 bg-white p-1 rounded-xl flex items-center justify-center shadow-lg shadow-blue-200">
-          <Image src={'/logo/logo-icon.jpg'} width={100} height={100} alt='logo' className='w-10' />
+        <div className="w-10 h-10 bg-white p-1 rounded flex items-center justify-center shadow-lg shadow-blue-200">
+          <Image src={'/logo/logo-new-fix.jpeg'} width={100} height={100} alt='logo' className='w-10' />
         </div>
       </header>
 
       {/* Main Card */}
-      <div className="relative z-10 w-full max-w-lg bg-white rounded-[20px] shadow-2xl shadow-blue-200/50 overflow-hidden mx-6">
+      <div className="relative z-10 w-full max-w-lg bg-white rounded shadow-2xl shadow-blue-200/50 overflow-hidden mx-6">
         
         {/* Card Header: Sky Image & Text */}
         <div className="h-48 bg-gradient-to-b from-blue-200 to-white relative flex flex-col items-center justify-end pb-4">
@@ -92,7 +92,7 @@ export default function Page() {
           </ul>
 
           <Link href="/english-test/toefl/reading">
-            <button className="w-full py-4.5 bg-blue-400 hover:bg-blue-500 text-white font-bold rounded-2xl shadow-xl shadow-blue-200 transition-all active:scale-[0.98] focus:ring-4 focus:ring-blue-200 outline-none">
+            <button className="w-full py-4.5 bg-blue-400 hover:bg-blue-500 text-white font-bold rounded shadow-xl shadow-blue-200 transition-all active:scale-[0.98] focus:ring-4 focus:ring-blue-200 outline-none">
               Continue
             </button>
           </Link>

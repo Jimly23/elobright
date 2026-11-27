@@ -15,7 +15,7 @@ export default function AuthLayout({
         {/* Top: Logo */}
         <Link href={'/'} className="mt-8 lg:mt-12">
           <div className='flex items-center gap-x-4'>
-            <Image src={'/logo/logo-icon.jpg'} width={150} height={150} alt='logo' className='w-16 md:w-20 mix-blend-multiply' />
+            <Image src={'/logo/logo-new-fix.jpeg'} width={150} height={150} alt='logo' className='w-16 md:w-20 rounded' />
             <h2 className='text-3xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-blue-500 tracking-wide'>Elobright</h2>
           </div>
         </Link>

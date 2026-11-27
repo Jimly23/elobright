@@ -11,7 +11,7 @@ export default function PreFooterCTASection() {
           Start your first <br />
           <span className="relative inline-block">
             {/* Blue Highlight Overlay */}
-            <span className="absolute hidden md:block inset-x-[-15px] inset-y-1 bg-blue-50 rounded-2xl -rotate-1" />
+            <span className="absolute hidden md:block inset-x-[-15px] inset-y-1 bg-blue-50 rounded -rotate-1" />
             <span className="relative">English test Now!</span>
             {/* Blue Tag 'Eloo' */}
             <span className="absolute hidden md:block -right-10 -top-4 bg-blue-500 text-[10px] text-white px-2 py-0.5 rounded-md font-black rotate-12 shadow-sm">

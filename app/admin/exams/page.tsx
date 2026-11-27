@@ -167,7 +167,7 @@ export default function AdminExamsPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-3">
-            <div className="p-2 bg-blue-50 rounded-xl">
+            <div className="p-2 bg-blue-50 rounded">
               <FileText size={22} className="text-blue-600" />
             </div>
             Kelola Ujian
@@ -178,7 +178,7 @@ export default function AdminExamsPage() {
         </div>
         <Button
           onClick={openCreateModal}
-          className="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl transition-all shadow-sm"
+          className="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded transition-all shadow-sm"
         >
           <Plus size={18} />
           Buat Ujian Baru
@@ -187,20 +187,20 @@ export default function AdminExamsPage() {
 
       {/* Alerts */}
       {error && (
-        <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm font-medium flex items-center gap-2">
+        <div className="p-3 rounded bg-red-50 border border-red-200 text-red-600 text-sm font-medium flex items-center gap-2">
           <AlertTriangle size={16} />
           {error}
         </div>
       )}
       {successMsg && (
-        <div className="p-3 rounded-xl bg-green-50 border border-green-200 text-green-600 text-sm font-medium flex items-center gap-2">
+        <div className="p-3 rounded bg-green-50 border border-green-200 text-green-600 text-sm font-medium flex items-center gap-2">
           <CheckCircle2 size={16} />
           {successMsg}
         </div>
       )}
 
       {/* Toolbar */}
-      <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4">
+      <div className="bg-white p-4 rounded shadow-sm border border-slate-100 flex items-center gap-4">
         <div className="relative flex-1 max-w-md">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -208,13 +208,13 @@ export default function AdminExamsPage() {
             placeholder="Cari ujian..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-sm text-slate-900 rounded-lg border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all placeholder:text-slate-400"
+            className="w-full pl-9 pr-4 py-2 text-sm text-slate-900 rounded border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all placeholder:text-slate-400"
           />
         </div>
       </div>
 
       {/* Exam List Table */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div className="bg-white rounded shadow-sm border border-slate-100 overflow-hidden">
         {loading ? (
           <div className="p-12 flex flex-col items-center gap-4">
             <Loader2 size={40} className="text-blue-500 animate-spin" />
@@ -222,7 +222,7 @@ export default function AdminExamsPage() {
           </div>
         ) : filteredExams.length === 0 ? (
           <div className="p-12 flex flex-col items-center text-center">
-            <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-4">
+            <div className="w-16 h-16 bg-slate-50 rounded flex items-center justify-center mb-4">
               <FileText size={32} className="text-slate-300" />
             </div>
             <h3 className="text-lg font-bold text-slate-700 mb-2">Ujian Tidak Ditemukan</h3>
@@ -253,7 +253,7 @@ export default function AdminExamsPage() {
                       <p className="font-bold text-slate-900">{e.title || '—'}</p>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="inline-flex px-2.5 py-1 bg-indigo-50 text-indigo-700 font-bold text-xs rounded-lg uppercase tracking-wider">
+                      <span className="inline-flex px-2.5 py-1 bg-indigo-50 text-indigo-700 font-bold text-xs rounded uppercase tracking-wider">
                         {e.type || '—'}
                       </span>
                     </td>
@@ -327,7 +327,7 @@ export default function AdminExamsPage() {
       {/* Create / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto flex flex-col">
+          <div className="bg-white rounded shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto flex flex-col">
             <div className="p-6 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
               <div>
                 <h3 className="text-xl font-bold text-slate-900">
@@ -351,7 +351,7 @@ export default function AdminExamsPage() {
                   value={formData.title}
                   onChange={handleInputChange}
                   placeholder="e.g. TOEFL iBT Practice Test"
-                  className="w-full px-4 py-2.5 text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all"
+                  className="w-full px-4 py-2.5 text-sm text-slate-900 rounded border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all"
                 />
               </div>
 
@@ -363,7 +363,7 @@ export default function AdminExamsPage() {
                   value={formData.type}
                   onChange={handleInputChange}
                   placeholder="e.g. TOEFL, IELTS, CERTIFICATION"
-                  className="w-full px-4 py-2.5 text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all"
+                  className="w-full px-4 py-2.5 text-sm text-slate-900 rounded border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all"
                 />
               </div>
 

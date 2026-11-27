@@ -79,7 +79,7 @@ export default function FinishEssayPage() {
       {/* Main Content Area */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center p-6 mt-8">
         {error ? (
-          <div className="w-full max-w-lg bg-white/80 backdrop-blur-xl rounded-[32px] shadow-2xl p-10 text-center border border-white">
+          <div className="w-full max-w-lg bg-white/80 backdrop-blur-xl rounded shadow-2xl p-10 text-center border border-white">
             <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6 text-red-500">
               <span className="text-4xl font-bold">!</span>
             </div>
@@ -87,13 +87,13 @@ export default function FinishEssayPage() {
             <p className="text-slate-500 mb-8">{error}</p>
             <button 
               onClick={() => router.push('/')}
-              className="px-10 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl shadow-xl transition-all"
+              className="px-10 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded shadow-xl transition-all"
             >
               Return Home
             </button>
           </div>
         ) : (
-          <div className="w-full max-w-2xl bg-white rounded-[28px] shadow-lg p-10 md:p-14 border border-slate-200 text-center">
+          <div className="w-full max-w-2xl bg-white rounded shadow-lg p-10 md:p-14 border border-slate-200 text-center">
             
             <div className="relative inline-block mb-8">
               <div className="w-24 h-24 bg-blue-50 rounded-full flex items-center justify-center border border-blue-100">
@@ -109,7 +109,7 @@ export default function FinishEssayPage() {
             </p>
 
             {/* Review Status Card */}
-            <div className="bg-white rounded-2xl p-8 mb-10 border border-slate-200">
+            <div className="bg-white rounded p-8 mb-10 border border-slate-200">
               <div className="flex flex-col items-center">
                 <span className="text-slate-500 text-sm font-bold tracking-widest uppercase mb-3">Submission Status</span>
                 <div className="flex items-center gap-3 mb-4">
@@ -143,13 +143,13 @@ export default function FinishEssayPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button 
                 onClick={() => router.push(ESSAY_PRACTICE_ROUTES.home)}
-                className="px-8 py-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition-all shadow-sm flex items-center justify-center gap-2"
+                className="px-8 py-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded transition-all shadow-sm flex items-center justify-center gap-2"
               >
                 Practice Again
               </button>
               <button 
                 onClick={() => router.push('/')}
-                className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl transition-all shadow-xl shadow-blue-500/30 flex items-center justify-center gap-2 group"
+                className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded transition-all shadow-xl shadow-blue-500/30 flex items-center justify-center gap-2 group"
               >
                 Back to Home
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />

@@ -128,7 +128,7 @@ export default function TestLayout({
   if (finished) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-blue-50 to-white font-sans px-4">
-        <div className="w-full max-w-md bg-white rounded-[40px] shadow-2xl shadow-blue-100 p-12 flex flex-col items-center text-center">
+        <div className="w-full max-w-md bg-white rounded shadow-2xl shadow-blue-100 p-12 flex flex-col items-center text-center">
           <div className={`w-20 h-20 ${bgClass} text-white rounded-full flex items-center justify-center mb-6 shadow-xl ${shadowClass}`}>
             {SECTION_BAR_ICONS[sectionName]}
           </div>
@@ -140,7 +140,7 @@ export default function TestLayout({
           </p>
           <button
             onClick={() => router.push(nextRoute)}
-            className={`w-full py-4 ${bgClass} hover:opacity-90 text-white font-bold rounded-2xl shadow-lg ${shadowClass} transition-all active:scale-[0.98] text-lg`}
+            className={`w-full py-4 ${bgClass} hover:opacity-90 text-white font-bold rounded shadow-lg ${shadowClass} transition-all active:scale-[0.98] text-lg`}
           >
             {nextSectionName ? `Continue to ${nextSectionName}` : 'View Results'}
           </button>
@@ -214,11 +214,11 @@ export default function TestLayout({
 
       {/* Main */}
       <main className="relative z-10 flex-1 flex items-center justify-center p-6">
-        <div className="w-full max-w-4xl bg-white rounded-[32px] shadow-2xl shadow-blue-100/50 p-10 md:p-16">
+        <div className="w-full max-w-4xl bg-white rounded shadow-2xl shadow-blue-100/50 p-10 md:p-16">
 
           {/* Narrative / passage text */}
           {currentQuestion.narrativeText && (
-            <div className="mb-8 p-5 bg-slate-50 border border-slate-100 rounded-2xl text-slate-600 text-sm leading-relaxed italic">
+            <div className="mb-8 p-5 bg-slate-50 border border-slate-100 rounded text-slate-600 text-sm leading-relaxed italic">
               {currentQuestion.narrativeText}
             </div>
           )}
@@ -226,14 +226,14 @@ export default function TestLayout({
           {/* Audio */}
           {currentQuestion.audioUrl && (
             <div className="mb-8">
-              <audio controls src={currentQuestion.audioUrl} className="w-full rounded-xl" />
+              <audio controls src={currentQuestion.audioUrl} className="w-full rounded" />
             </div>
           )}
 
           {/* Image */}
           {currentQuestion.imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={currentQuestion.imageUrl} alt="question visual" className="w-full rounded-2xl mb-8 object-cover max-h-60" />
+            <img src={currentQuestion.imageUrl} alt="question visual" className="w-full rounded mb-8 object-cover max-h-60" />
           )}
 
           {/* Question label */}
@@ -256,7 +256,7 @@ export default function TestLayout({
                 return (
                   <label
                     key={option.id}
-                    className={`flex items-center gap-4 p-5 rounded-2xl border-2 cursor-pointer transition-all ${
+                    className={`flex items-center gap-4 p-5 rounded border-2 cursor-pointer transition-all ${
                       isSelected
                         ? `border-transparent ${bgClass} text-white shadow-lg ${shadowClass}`
                         : 'border-slate-100 bg-white text-slate-600 hover:border-blue-200'
@@ -286,7 +286,7 @@ export default function TestLayout({
           {/* Essay / speaking placeholder */}
           {(currentQuestion.questionType === 'essay' || currentQuestion.questionType === 'speaking') && (
             <textarea
-              className="w-full border-2 border-slate-100 rounded-2xl p-5 text-slate-700 resize-none h-36 mb-10 focus:outline-none focus:border-blue-300 transition-colors"
+              className="w-full border-2 border-slate-100 rounded p-5 text-slate-700 resize-none h-36 mb-10 focus:outline-none focus:border-blue-300 transition-colors"
               placeholder={currentQuestion.questionType === 'speaking' ? 'Type your spoken response here...' : 'Write your answer here...'}
             />
           )}
@@ -295,7 +295,7 @@ export default function TestLayout({
           <div className="flex justify-center">
             <button
               onClick={handleNext}
-              className={`px-16 py-4 ${bgClass} hover:opacity-90 text-white font-bold rounded-2xl shadow-xl ${shadowClass} transition-all active:scale-95`}
+              className={`px-16 py-4 ${bgClass} hover:opacity-90 text-white font-bold rounded shadow-xl ${shadowClass} transition-all active:scale-95`}
             >
               {currentIndex < questions.length - 1 ? 'Next' : 'Finish Section'}
             </button>

@@ -216,7 +216,7 @@ export default function AdminUsersPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-3">
-            <div className="p-2 bg-blue-50 rounded-xl">
+            <div className="p-2 bg-blue-50 rounded">
               <Users size={22} className="text-blue-600" />
             </div>
             Kelola Pengguna
@@ -233,13 +233,13 @@ export default function AdminUsersPage() {
 
       {/* Alerts */}
       {error && (
-        <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm font-medium flex items-center gap-2">
+        <div className="p-3 rounded bg-red-50 border border-red-200 text-red-600 text-sm font-medium flex items-center gap-2">
           <AlertTriangle size={16} />
           {error}
         </div>
       )}
       {success && (
-        <div className="p-3 rounded-xl bg-green-50 border border-green-200 text-green-600 text-sm font-medium flex items-center gap-2">
+        <div className="p-3 rounded bg-green-50 border border-green-200 text-green-600 text-sm font-medium flex items-center gap-2">
           <CheckCircle2 size={16} />
           {success}
         </div>
@@ -248,7 +248,7 @@ export default function AdminUsersPage() {
       {/* Filters */}
       <form
         onSubmit={handleFilter}
-        className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-4"
+        className="bg-white p-4 rounded shadow-sm border border-slate-100 space-y-4"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
           {/* Search */}
@@ -266,7 +266,7 @@ export default function AdminUsersPage() {
                 placeholder="Ketik nama atau email..."
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                className="w-full pl-9 pr-4 py-2.5 text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all placeholder:text-slate-400"
+                className="w-full pl-9 pr-4 py-2.5 text-sm text-slate-900 rounded border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all placeholder:text-slate-400"
               />
             </div>
           </div>
@@ -281,7 +281,7 @@ export default function AdminUsersPage() {
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="w-full px-4 py-2.5 text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all"
+              className="w-full px-4 py-2.5 text-sm text-slate-900 rounded border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all"
             />
           </div>
           <div>
@@ -293,7 +293,7 @@ export default function AdminUsersPage() {
               type="date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="w-full px-4 py-2.5 text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all"
+              className="w-full px-4 py-2.5 text-sm text-slate-900 rounded border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all"
             />
           </div>
 
@@ -305,7 +305,7 @@ export default function AdminUsersPage() {
             <select
               value={verifiedFilter}
               onChange={(e) => setVerifiedFilter(e.target.value)}
-              className="w-full px-4 py-2.5 text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all"
+              className="w-full px-4 py-2.5 text-sm text-slate-900 rounded border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all"
             >
               <option value="all">Semua</option>
               <option value="true">Verified</option>
@@ -323,7 +323,7 @@ export default function AdminUsersPage() {
       </form>
 
       {/* Table */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div className="bg-white rounded shadow-sm border border-slate-100 overflow-hidden">
         {loading ? (
           <div className="p-12 flex flex-col items-center gap-4">
             <Loader2 size={40} className="text-blue-500 animate-spin" />
@@ -333,7 +333,7 @@ export default function AdminUsersPage() {
           </div>
         ) : users.length === 0 ? (
           <div className="p-12 flex flex-col items-center text-center">
-            <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-4">
+            <div className="w-16 h-16 bg-slate-50 rounded flex items-center justify-center mb-4">
               <Users size={32} className="text-slate-300" />
             </div>
             <h3 className="text-lg font-bold text-slate-700 mb-2">
@@ -393,12 +393,12 @@ export default function AdminUsersPage() {
                     {/* Verified badge */}
                     <td className="px-6 py-4 text-center">
                       {user.isVerified ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 text-emerald-700 text-[11px] font-bold rounded-lg">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 text-emerald-700 text-[11px] font-bold rounded">
                           <ShieldCheck size={12} />
                           Verified
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-red-50 text-red-600 text-[11px] font-bold rounded-lg">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-red-50 text-red-600 text-[11px] font-bold rounded">
                           <ShieldX size={12} />
                           Unverified
                         </span>
@@ -422,7 +422,7 @@ export default function AdminUsersPage() {
                               ? "Batalkan verifikasi"
                               : "Verifikasi pengguna"
                           }
-                          className={`p-2 rounded-lg transition-all text-xs font-bold ${
+                          className={`p-2 rounded transition-all text-xs font-bold ${
                             user.isVerified
                               ? "text-amber-600 hover:bg-amber-50"
                               : "text-emerald-600 hover:bg-emerald-50"
@@ -441,7 +441,7 @@ export default function AdminUsersPage() {
                         <button
                           onClick={() => openPasswordModal(user)}
                           title="Set password"
-                          className="p-2 rounded-lg text-blue-600 hover:bg-blue-50 transition-all"
+                          className="p-2 rounded text-blue-600 hover:bg-blue-50 transition-all"
                         >
                           <KeyRound size={16} />
                         </button>
@@ -451,7 +451,7 @@ export default function AdminUsersPage() {
                           onClick={() => handleResetPassword(user)}
                           disabled={resetMailingId === user.id}
                           title="Kirim link reset password"
-                          className="p-2 rounded-lg text-purple-600 hover:bg-purple-50 transition-all disabled:opacity-50"
+                          className="p-2 rounded text-purple-600 hover:bg-purple-50 transition-all disabled:opacity-50"
                         >
                           {resetMailingId === user.id ? (
                             <Loader2 size={16} className="animate-spin" />
@@ -501,7 +501,7 @@ export default function AdminUsersPage() {
       {/* Set Password Modal */}
       {passwordModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full flex flex-col">
+          <div className="bg-white rounded shadow-2xl max-w-md w-full flex flex-col">
             {/* Modal header */}
             <div className="p-6 border-b border-slate-100 flex items-center justify-between">
               <div>
@@ -535,7 +535,7 @@ export default function AdminUsersPage() {
                     placeholder="Minimal 6 karakter"
                     required
                     minLength={6}
-                    className="w-full px-4 pr-10 py-2.5 text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all"
+                    className="w-full px-4 pr-10 py-2.5 text-sm text-slate-900 rounded border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all"
                   />
                   <button
                     type="button"
@@ -557,7 +557,7 @@ export default function AdminUsersPage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Ulangi password"
-                    className="w-full px-4 pr-10 py-2.5 text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all"
+                    className="w-full px-4 pr-10 py-2.5 text-sm text-slate-900 rounded border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all"
                   />
                   <button
                     type="button"

@@ -121,7 +121,7 @@ export default function ScoreDefinitionsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-3">
-            <div className="p-2 bg-blue-50 rounded-xl">
+            <div className="p-2 bg-blue-50 rounded">
               <ListChecks size={22} className="text-blue-600" />
             </div>
             Definisi Nilai
@@ -132,7 +132,7 @@ export default function ScoreDefinitionsPage() {
         </div>
         <Button
           onClick={() => { setShowForm(true); setEditingId(null); setFormData({ scoreName: '', weight: '' }); setError(''); setSuccessMsg(''); }}
-          className="flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-blue-200 transition-all active:scale-[0.98]"
+          className="flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded shadow-lg shadow-blue-200 transition-all active:scale-[0.98]"
         >
           <Plus size={16} />
           Tambah Nilai
@@ -141,19 +141,19 @@ export default function ScoreDefinitionsPage() {
 
       {/* Alerts */}
       {error && (
-        <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm font-medium flex items-center gap-2">
+        <div className="p-3 rounded bg-red-50 border border-red-200 text-red-600 text-sm font-medium flex items-center gap-2">
           <AlertTriangle size={16} />
           {error}
         </div>
       )}
       {successMsg && (
-        <div className="p-3 rounded-xl bg-green-50 border border-green-200 text-green-600 text-sm font-medium">
+        <div className="p-3 rounded bg-green-50 border border-green-200 text-green-600 text-sm font-medium">
           {successMsg}
         </div>
       )}
 
       {/* Weight Summary */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
+      <div className="bg-white rounded shadow-sm border border-slate-100 p-5">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Bobot Terpakai</p>
@@ -169,7 +169,7 @@ export default function ScoreDefinitionsPage() {
           </div>
         </div>
         {totalWeight > 1 && (
-          <div className="mt-3 p-2.5 rounded-lg bg-red-50 border border-red-100 text-red-500 text-xs font-bold flex items-center gap-2">
+          <div className="mt-3 p-2.5 rounded bg-red-50 border border-red-100 text-red-500 text-xs font-bold flex items-center gap-2">
             <AlertTriangle size={14} />
             Total bobot melebihi 1.0 — bobot ujian akan dibatasi menjadi 0.
           </div>
@@ -184,7 +184,7 @@ export default function ScoreDefinitionsPage() {
 
       {/* Add/Edit Form */}
       {showForm && (
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+        <div className="bg-white rounded shadow-sm border border-slate-100 p-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-bold text-slate-900">
               {editingId ? 'Edit Definisi Nilai' : 'Definisi Nilai Baru'}
@@ -202,7 +202,7 @@ export default function ScoreDefinitionsPage() {
                 onChange={(e) => setFormData({ ...formData, scoreName: e.target.value })}
                 placeholder="e.g. class_speaking_score"
                 required
-                className="w-full px-4 py-3 text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all placeholder:text-slate-300"
+                className="w-full px-4 py-3 text-sm text-slate-900 rounded border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all placeholder:text-slate-300"
               />
             </div>
             <div className="w-full sm:w-40">
@@ -216,14 +216,14 @@ export default function ScoreDefinitionsPage() {
                 onChange={(e) => setFormData({ ...formData, weight: e.target.value })}
                 placeholder="0.3"
                 required
-                className="w-full px-4 py-3 text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all placeholder:text-slate-300"
+                className="w-full px-4 py-3 text-sm text-slate-900 rounded border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all placeholder:text-slate-300"
               />
             </div>
             <div className="flex items-end">
               <Button
                 type="submit"
                 disabled={formLoading}
-                className="flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-bold text-sm rounded-xl transition-all"
+                className="flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-bold text-sm rounded transition-all"
               >
                 {formLoading ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
                 {editingId ? 'Perbarui' : 'Buat'}
@@ -234,10 +234,10 @@ export default function ScoreDefinitionsPage() {
       )}
 
       {/* Scores Table */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div className="bg-white rounded shadow-sm border border-slate-100 overflow-hidden">
         {scores.length === 0 ? (
           <div className="p-12 flex flex-col items-center text-center">
-            <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-4">
+            <div className="w-16 h-16 bg-slate-50 rounded flex items-center justify-center mb-4">
               <ListChecks size={32} className="text-slate-300" />
             </div>
             <h3 className="text-lg font-bold text-slate-700 mb-2">Tidak Ada Definisi Nilai</h3>
@@ -259,7 +259,7 @@ export default function ScoreDefinitionsPage() {
                 <tr key={score.id} className="hover:bg-slate-50/50 transition-colors">
                   <td className="px-6 py-4 font-bold text-slate-900">{score.scoreName}</td>
                   <td className="px-6 py-4">
-                    <span className="inline-flex items-center px-2.5 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-lg">
+                    <span className="inline-flex items-center px-2.5 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded">
                       {score.weight}
                     </span>
                   </td>
@@ -279,14 +279,14 @@ export default function ScoreDefinitionsPage() {
                           <Button
                             variant="danger"
                             onClick={() => handleDelete(score.id)}
-                            className="px-3 py-1.5 text-xs rounded-lg"
+                            className="px-3 py-1.5 text-xs rounded"
                           >
                             Konfirmasi
                           </Button>
                           <Button
                             variant="secondary"
                             onClick={() => setDeleteConfirmId(null)}
-                            className="px-3 py-1.5 text-xs rounded-lg"
+                            className="px-3 py-1.5 text-xs rounded"
                           >
                             Batal
                           </Button>

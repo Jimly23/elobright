@@ -124,13 +124,13 @@ export default function ResumeExamBanner({ examId }: ResumeExamBannerProps) {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 animate-[fadeIn_0.3s_ease-out]">
-      <div className="bg-white rounded-[24px] shadow-2xl max-w-md w-full overflow-hidden animate-[scaleUp_0.3s_ease-out]">
+      <div className="bg-white rounded shadow-2xl max-w-md w-full overflow-hidden animate-[scaleUp_0.3s_ease-out]">
         
         {/* Header */}
         <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-8 text-center relative overflow-hidden">
           <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/diagonal-stripes.png')]" />
           
-          <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl mx-auto flex items-center justify-center mb-4 shadow-lg shadow-blue-500/20 relative z-10">
+          <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded mx-auto flex items-center justify-center mb-4 shadow-lg shadow-blue-500/20 relative z-10">
             <PlayCircle size={32} className="text-white" />
           </div>
           <h2 className="text-2xl font-black text-white relative z-10">Ujian Belum Selesai</h2>
@@ -141,7 +141,7 @@ export default function ResumeExamBanner({ examId }: ResumeExamBannerProps) {
 
         {/* Content */}
         <div className="p-6 md:p-8">
-          <div className="flex items-start gap-3 bg-blue-50 border border-blue-100 rounded-2xl p-4 mb-6">
+          <div className="flex items-start gap-3 bg-blue-50 border border-blue-100 rounded p-4 mb-6">
             <AlertTriangle size={20} className="text-blue-500 flex-shrink-0 mt-0.5" />
             <p className="text-sm text-blue-800 leading-relaxed">
               Apakah Anda ingin melanjutkan ujian dari soal terakhir yang sedang dikerjakan?
@@ -159,7 +159,7 @@ export default function ResumeExamBanner({ examId }: ResumeExamBannerProps) {
           <div className="space-y-3">
             <button
               onClick={handleResume}
-              className="w-full py-4 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-2xl shadow-xl shadow-blue-200 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+              className="w-full py-4 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded shadow-xl shadow-blue-200 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
             >
               Lanjutkan
             </button>

@@ -98,14 +98,14 @@ export default function McqQuestionDisplay({ question, currentIndex, onNext, onP
           {loading ? (
             <div className="animate-pulse space-y-4">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="h-[56px] w-full bg-slate-100/70 rounded-2xl" />
+                <div key={i} className="h-[56px] w-full bg-slate-100/70 rounded" />
               ))}
             </div>
           ) : (
             options.map((option) => (
               <label
                 key={option.id}
-                className={`flex items-center gap-4 py-3 px-4 rounded-2xl border-2 cursor-pointer transition-all duration-200 ${selectedOption === option.id
+                className={`flex items-center gap-4 py-3 px-4 rounded border-2 cursor-pointer transition-all duration-200 ${selectedOption === option.id
                   ? 'border-blue-500 bg-blue-500 text-white shadow-lg shadow-blue-100'
                   : 'border-slate-100 bg-white text-slate-600 hover:border-blue-200 hover:bg-slate-50'
                   }`}
@@ -136,7 +136,7 @@ export default function McqQuestionDisplay({ question, currentIndex, onNext, onP
           {onPrev ? (
             <button
               onClick={onPrev}
-              className="px-4 py-2.5 text-xs md:px-8 md:py-4 md:text-base bg-white hover:bg-slate-50 text-slate-600 font-bold rounded-lg md:rounded-2xl border-2 border-slate-200 hover:border-slate-300 transition-all active:scale-95"
+              className="px-4 py-2.5 text-xs md:px-8 md:py-4 md:text-base bg-white hover:bg-slate-50 text-slate-600 font-bold rounded md:rounded border-2 border-slate-200 hover:border-slate-300 transition-all active:scale-95"
             >
               ← Previous
             </button>
@@ -146,7 +146,7 @@ export default function McqQuestionDisplay({ question, currentIndex, onNext, onP
           <button
             onClick={handleSubmit}
             disabled={!selectedOption || submitting || loading || disabled}
-            className="px-8 py-2.5 text-xs md:px-16 md:py-4 md:text-base bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-lg md:rounded-2xl shadow-xl shadow-blue-200 transition-all active:scale-95 disabled:bg-slate-300 disabled:active:scale-100"
+            className="px-8 py-2.5 text-xs md:px-16 md:py-4 md:text-base bg-blue-500 hover:bg-blue-600 text-white font-bold rounded md:rounded shadow-xl shadow-blue-200 transition-all active:scale-95 disabled:bg-slate-300 disabled:active:scale-100"
           >
             {submitting ? 'Submitting...' : 'Continue'}
           </button>

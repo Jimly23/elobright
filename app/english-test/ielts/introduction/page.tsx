@@ -26,7 +26,7 @@ export default function Page() {
       </div>
 
       {/* Welcome Card */}
-      <div className="relative z-10 w-full max-w-xl bg-white rounded-[40px] shadow-2xl shadow-blue-200/50 overflow-hidden mx-6">
+      <div className="relative z-10 w-full max-w-xl bg-white rounded shadow-2xl shadow-blue-200/50 overflow-hidden mx-6">
         {/* Sky Header Image */}
         <div className="pt-10 bg-gradient-to-b from-blue-200 to-white relative flex flex-col items-center justify-end pb-4">
            {/* Simulasi Awan (Bisa diganti dengan file image awan Anda) */}
@@ -67,7 +67,7 @@ export default function Page() {
 
           {/* Continue Button */}
           <Link href={'/english-test/toefl/reading'}>
-          <button className="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl shadow-lg shadow-blue-200 transition-all active:scale-[0.98]">
+          <button className="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded shadow-lg shadow-blue-200 transition-all active:scale-[0.98]">
             Continue
           </button>
           </Link>

@@ -58,7 +58,7 @@ const AdminSidebar = ({ isOpen = false, onClose }: AdminSidebarProps) => {
                 key={link.name} 
                 href={link.href}
                 onClick={onClose}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm ${
+                className={`flex items-center gap-3 px-4 py-3 rounded transition-all font-medium text-sm ${
                   isActive 
                     ? 'bg-blue-600 text-white' 
                     : 'text-slate-400 hover:bg-slate-800 hover:text-white'
@@ -80,7 +80,7 @@ const AdminSidebar = ({ isOpen = false, onClose }: AdminSidebarProps) => {
                 key={link.name} 
                 href={link.href}
                 onClick={onClose}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm ${
+                className={`flex items-center gap-3 px-4 py-3 rounded transition-all font-medium text-sm ${
                   isActive 
                     ? 'bg-blue-600 text-white' 
                     : 'text-slate-400 hover:bg-slate-800 hover:text-white'
@@ -96,7 +96,7 @@ const AdminSidebar = ({ isOpen = false, onClose }: AdminSidebarProps) => {
         <div className="p-4 border-t border-slate-800">
           <button 
             onClick={handleLogout}
-            className="flex items-center gap-3 px-4 py-3 w-full rounded-xl transition-all font-medium text-sm text-red-400 hover:bg-slate-800 hover:text-red-300"
+            className="flex items-center gap-3 px-4 py-3 w-full rounded transition-all font-medium text-sm text-red-400 hover:bg-slate-800 hover:text-red-300"
           >
             <LogOut size={18} />
             Keluar

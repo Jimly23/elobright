@@ -47,7 +47,7 @@ const HeroSection = ({ title = "Courses" }: HeroSectionProps) => {
           </h1>
           <div className="relative inline-block mt-2">
             {/* Blue Highlight Overlay */}
-            <div className="absolute inset-x-[-15px] inset-y-1 bg-blue-100 rounded-2xl -z-10" />
+            <div className="absolute inset-x-[-15px] inset-y-1 bg-blue-100 rounded -z-10" />
             <h2 className="text-6xl md:text-8xl font-bold text-slate-900 tracking-tight leading-none px-2">
               {title}
             </h2>

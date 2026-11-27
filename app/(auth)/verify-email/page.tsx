@@ -71,13 +71,13 @@ function VerifyEmailContent() {
 
       <form className="space-y-4 md:space-y-6" onSubmit={handleSubmit}>
         {error && (
-          <div className="p-3 md:p-4 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs md:text-sm font-medium animate-in fade-in slide-in-from-top-1">
+          <div className="p-3 md:p-4 rounded bg-red-50 border border-red-200 text-red-600 text-xs md:text-sm font-medium animate-in fade-in slide-in-from-top-1">
             {error}
           </div>
         )}
         
         {successMsg && (
-          <div className="p-3 md:p-4 rounded-xl bg-green-50 border border-green-200 text-green-600 text-xs md:text-sm font-medium animate-in fade-in slide-in-from-top-1">
+          <div className="p-3 md:p-4 rounded bg-green-50 border border-green-200 text-green-600 text-xs md:text-sm font-medium animate-in fade-in slide-in-from-top-1">
             {successMsg}
           </div>
         )}
@@ -96,7 +96,7 @@ function VerifyEmailContent() {
               onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
               placeholder="Enter 6-digit code"
               required
-              className="w-full pl-11 pr-4 py-3 md:py-3.5 text-center tracking-widest text-lg md:text-xl font-bold text-slate-700 bg-slate-50/50 rounded-xl border border-slate-200 focus:bg-white focus:border-[#292275] focus:ring-4 focus:ring-[#292275]/10 outline-none transition-all placeholder:text-slate-400 placeholder:tracking-normal placeholder:font-normal placeholder:text-sm md:placeholder:text-base placeholder:text-left"
+              className="w-full pl-11 pr-4 py-3 md:py-3.5 text-center tracking-widest text-lg md:text-xl font-bold text-slate-700 bg-slate-50/50 rounded border border-slate-200 focus:bg-white focus:border-[#292275] focus:ring-4 focus:ring-[#292275]/10 outline-none transition-all placeholder:text-slate-400 placeholder:tracking-normal placeholder:font-normal placeholder:text-sm md:placeholder:text-base placeholder:text-left"
             />
           </div>
         </div>
@@ -105,7 +105,7 @@ function VerifyEmailContent() {
           <button 
             type="submit"
             disabled={loading || code.length !== 6 || !emailParam}
-            className="w-full py-3.5 md:py-4 text-sm md:text-base text-white bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600 disabled:from-blue-300 disabled:to-blue-400 font-bold rounded-xl shadow-lg shadow-blue-200 transition-all active:scale-[0.98] disabled:active:scale-100"
+            className="w-full py-3.5 md:py-4 text-sm md:text-base text-white bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600 disabled:from-blue-300 disabled:to-blue-400 font-bold rounded shadow-lg shadow-blue-200 transition-all active:scale-[0.98] disabled:active:scale-100"
           >
             {loading ? 'Verifying...' : 'Verify Email'}
           </button>

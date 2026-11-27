@@ -24,10 +24,10 @@ export default function TimeUpOverlay({ onFinishSection }: TimeUpOverlayProps) {
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm">
       {/* Overlay blocks all interaction beneath */}
-      <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full mx-6 overflow-hidden animate-[fadeInScale_0.3s_ease-out]">
+      <div className="bg-white rounded shadow-2xl max-w-md w-full mx-6 overflow-hidden animate-[fadeInScale_0.3s_ease-out]">
         {/* Header */}
         <div className="bg-gradient-to-r from-red-500 to-orange-500 px-8 py-6 flex items-center gap-4">
-          <div className="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center flex-shrink-0">
+          <div className="w-14 h-14 bg-white/20 backdrop-blur-sm rounded flex items-center justify-center flex-shrink-0">
             <Clock size={28} className="text-white" />
           </div>
           <div>
@@ -38,7 +38,7 @@ export default function TimeUpOverlay({ onFinishSection }: TimeUpOverlayProps) {
 
         {/* Content */}
         <div className="px-8 py-6">
-          <div className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-6">
+          <div className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded p-4 mb-6">
             <AlertTriangle size={20} className="text-amber-500 flex-shrink-0 mt-0.5" />
             <p className="text-sm text-amber-800 leading-relaxed">
               Waktu untuk bagian ini telah habis. Semua jawaban yang sudah Anda masukkan <strong>tetap tersimpan</strong> dengan aman. Anda tidak dapat mengubah jawaban lagi.
@@ -48,7 +48,7 @@ export default function TimeUpOverlay({ onFinishSection }: TimeUpOverlayProps) {
           <button
             onClick={handleFinish}
             disabled={finishing}
-            className="w-full py-4 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold rounded-2xl shadow-lg shadow-blue-200 transition-all active:scale-[0.98] disabled:opacity-60 disabled:active:scale-100 flex items-center justify-center gap-2"
+            className="w-full py-4 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold rounded shadow-lg shadow-blue-200 transition-all active:scale-[0.98] disabled:opacity-60 disabled:active:scale-100 flex items-center justify-center gap-2"
           >
             {finishing ? (
               <>

@@ -90,7 +90,7 @@ const page = () => {
           </div>
 
           {/* Table Container */}
-          <div className="overflow-hidden rounded-3xl border border-slate-100 shadow-sm">
+          <div className="overflow-hidden rounded border border-slate-100 shadow-sm">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50/50 border-bottom border-slate-100">
@@ -169,10 +169,10 @@ const page = () => {
             {testOptions.map((option, index) => (
               <div
                 key={index}
-                className="group p-10 rounded-[40px] bg-gradient-to-b from-blue-50/80 to-white border border-blue-50/50 shadow-sm transition-all hover:shadow-xl hover:shadow-blue-100/40 flex flex-col items-center text-center"
+                className="group p-10 rounded bg-gradient-to-b from-blue-50/80 to-white border border-blue-50/50 shadow-sm transition-all hover:shadow-xl hover:shadow-blue-100/40 flex flex-col items-center text-center"
               >
                 {/* Icon Container */}
-                <div className="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center mb-10 shadow-lg shadow-blue-200 group-hover:scale-110 transition-transform duration-300">
+                <div className="w-16 h-16 bg-blue-500 rounded flex items-center justify-center mb-10 shadow-lg shadow-blue-200 group-hover:scale-110 transition-transform duration-300">
                   <BookOpen className="w-8 h-8 text-white" fill="currentColor" />
                 </div>
 
@@ -189,7 +189,7 @@ const page = () => {
 
                   {/* Black Pill Button */}
                   <div className="pt-6">
-                    <button className="inline-flex items-center gap-2 px-8 py-3.5 bg-slate-900 hover:bg-black text-white text-sm font-bold rounded-2xl shadow-xl transition-all hover:-translate-y-1 active:scale-95">
+                    <button className="inline-flex items-center gap-2 px-8 py-3.5 bg-slate-900 hover:bg-black text-white text-sm font-bold rounded shadow-xl transition-all hover:-translate-y-1 active:scale-95">
                       Find Out More <ArrowRight size={16} strokeWidth={3} />
                     </button>
                   </div>

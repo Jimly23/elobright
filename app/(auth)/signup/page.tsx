@@ -61,7 +61,7 @@ export default function SignUpPage() {
 
       <form className="space-y-4 md:space-y-5" onSubmit={handleSubmit}>
         {error && (
-          <div className="p-3 md:p-4 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs md:text-sm font-medium animate-in fade-in slide-in-from-top-1">
+          <div className="p-3 md:p-4 rounded bg-red-50 border border-red-200 text-red-600 text-xs md:text-sm font-medium animate-in fade-in slide-in-from-top-1">
             {error}
           </div>
         )}
@@ -83,7 +83,7 @@ export default function SignUpPage() {
                 onChange={handleChange}
                 placeholder="Full name"
                 required
-                className="w-full pl-10 pr-3 py-2.5 md:py-3 text-sm md:text-base text-slate-700 bg-slate-50/50 rounded-xl border border-slate-200 focus:bg-white focus:border-[#292275] focus:ring-4 focus:ring-[#292275]/10 outline-none transition-all placeholder:text-slate-400"
+                className="w-full pl-10 pr-3 py-2.5 md:py-3 text-sm md:text-base text-slate-700 bg-slate-50/50 rounded border border-slate-200 focus:bg-white focus:border-[#292275] focus:ring-4 focus:ring-[#292275]/10 outline-none transition-all placeholder:text-slate-400"
               />
             </div>
           </div>
@@ -102,7 +102,7 @@ export default function SignUpPage() {
                 onChange={handleChange}
                 placeholder="0823-XXXX-XXXX"
                 required
-                className="w-full pl-10 pr-3 py-2.5 md:py-3 text-sm md:text-base text-slate-700 bg-slate-50/50 rounded-xl border border-slate-200 focus:bg-white focus:border-[#292275] focus:ring-4 focus:ring-[#292275]/10 outline-none transition-all placeholder:text-slate-400"
+                className="w-full pl-10 pr-3 py-2.5 md:py-3 text-sm md:text-base text-slate-700 bg-slate-50/50 rounded border border-slate-200 focus:bg-white focus:border-[#292275] focus:ring-4 focus:ring-[#292275]/10 outline-none transition-all placeholder:text-slate-400"
               />
             </div>
           </div>
@@ -123,7 +123,7 @@ export default function SignUpPage() {
               onChange={handleChange}
               placeholder="Enter your NIM"
               required
-              className="w-full pl-11 pr-4 py-3 text-sm md:text-base text-slate-700 bg-slate-50/50 rounded-xl border border-slate-200 focus:bg-white focus:border-[#292275] focus:ring-4 focus:ring-[#292275]/10 outline-none transition-all placeholder:text-slate-400"
+              className="w-full pl-11 pr-4 py-3 text-sm md:text-base text-slate-700 bg-slate-50/50 rounded border border-slate-200 focus:bg-white focus:border-[#292275] focus:ring-4 focus:ring-[#292275]/10 outline-none transition-all placeholder:text-slate-400"
             />
           </div>
         </div>
@@ -143,7 +143,7 @@ export default function SignUpPage() {
               onChange={handleChange}
               placeholder="Enter your email address"
               required
-              className="w-full pl-11 pr-4 py-3 text-sm md:text-base text-slate-700 bg-slate-50/50 rounded-xl border border-slate-200 focus:bg-white focus:border-[#292275] focus:ring-4 focus:ring-[#292275]/10 outline-none transition-all placeholder:text-slate-400"
+              className="w-full pl-11 pr-4 py-3 text-sm md:text-base text-slate-700 bg-slate-50/50 rounded border border-slate-200 focus:bg-white focus:border-[#292275] focus:ring-4 focus:ring-[#292275]/10 outline-none transition-all placeholder:text-slate-400"
             />
           </div>
         </div>
@@ -163,7 +163,7 @@ export default function SignUpPage() {
               onChange={handleChange}
               placeholder="Enter your password"
               required
-              className="w-full pl-11 pr-12 py-3 text-sm md:text-base text-slate-700 bg-slate-50/50 rounded-xl border border-slate-200 focus:bg-white focus:border-[#292275] focus:ring-4 focus:ring-[#292275]/10 outline-none transition-all placeholder:text-slate-400"
+              className="w-full pl-11 pr-12 py-3 text-sm md:text-base text-slate-700 bg-slate-50/50 rounded border border-slate-200 focus:bg-white focus:border-[#292275] focus:ring-4 focus:ring-[#292275]/10 outline-none transition-all placeholder:text-slate-400"
             />
             <div 
               className="absolute inset-y-0 right-0 pr-4 flex items-center cursor-pointer text-slate-400 hover:text-slate-600 transition-colors"
@@ -178,7 +178,7 @@ export default function SignUpPage() {
           <button 
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 md:py-4 text-sm md:text-base text-white bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600 disabled:from-blue-300 disabled:to-blue-400 font-bold rounded-xl shadow-lg shadow-blue-200 transition-all active:scale-[0.98] disabled:active:scale-100"
+            className="w-full py-3.5 md:py-4 text-sm md:text-base text-white bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600 disabled:from-blue-300 disabled:to-blue-400 font-bold rounded shadow-lg shadow-blue-200 transition-all active:scale-[0.98] disabled:active:scale-100"
           >
             {loading ? 'Creating account...' : 'Daftar'}
           </button>

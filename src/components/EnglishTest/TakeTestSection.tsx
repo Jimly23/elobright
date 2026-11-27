@@ -38,10 +38,10 @@ export default function TakeTestSection() {
           {benefits.map((benefit, index) => (
             <div 
               key={index} 
-              className="relative p-10 rounded-[32px] bg-gradient-to-b from-blue-50/50 to-white border border-blue-50 shadow-sm transition-all hover:shadow-xl hover:shadow-blue-100/50 group"
+              className="relative p-10 rounded bg-gradient-to-b from-blue-50/50 to-white border border-blue-50 shadow-sm transition-all hover:shadow-xl hover:shadow-blue-100/50 group"
             >
               {/* Icon Container */}
-              <div className="w-14 h-14 bg-blue-500 rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-blue-200 group-hover:scale-110 transition-transform">
+              <div className="w-14 h-14 bg-blue-500 rounded flex items-center justify-center mb-8 shadow-lg shadow-blue-200 group-hover:scale-110 transition-transform">
                 {benefit.icon}
               </div>
 

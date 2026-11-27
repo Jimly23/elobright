@@ -32,7 +32,7 @@ export default function ForgotPasswordPage() {
   if (submitted) {
     return (
       <div className="w-full max-w-md text-center">
-        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-green-50 text-green-600">
+        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded bg-green-50 text-green-600">
           <CheckCircle2 size={32} />
         </div>
         <h1 className="text-3xl font-bold text-slate-900">Periksa email Anda</h1>
@@ -57,7 +57,7 @@ export default function ForgotPasswordPage() {
       </p>
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-        {error && <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-600">{error}</div>}
+        {error && <div className="rounded border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-600">{error}</div>}
         <div>
           <label htmlFor="reset-email" className="mb-2 block text-sm font-semibold text-slate-700">Email</label>
           <div className="relative">
@@ -70,11 +70,11 @@ export default function ForgotPasswordPage() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="nama@email.com"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-3.5 pl-11 pr-4 text-slate-700 outline-none transition-all focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+              className="w-full rounded border border-slate-200 bg-slate-50/50 py-3.5 pl-11 pr-4 text-slate-700 outline-none transition-all focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
             />
           </div>
         </div>
-        <button type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-400 to-blue-500 py-4 font-bold text-white shadow-lg shadow-blue-200 transition-all hover:from-blue-500 hover:to-blue-600 disabled:opacity-60">
+        <button type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded bg-gradient-to-r from-blue-400 to-blue-500 py-4 font-bold text-white shadow-lg shadow-blue-200 transition-all hover:from-blue-500 hover:to-blue-600 disabled:opacity-60">
           {loading && <Loader2 size={18} className="animate-spin" />}
           {loading ? 'Mengirim...' : 'Kirim tautan reset'}
         </button>

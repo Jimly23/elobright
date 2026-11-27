@@ -6,8 +6,8 @@ import FooterSection from "@/src/components/FooterSection";
 import HeroSection from "@/src/components/HeroSection";
 import Navbar from "@/src/components/Navbar";
 import PreFooterCTASection from "@/src/components/PreFooterCTASection";
+import PrivateTrainerSection from "@/src/components/PrivateTrainerSection";
 import TrustSection from "@/src/components/TrustSection";
-import { BookOpen, Check, Sparkles } from "lucide-react";
 import ResumeExamBanner from "@/src/components/Exams/ResumeExamBanner";
 
 export default function Home() {
@@ -19,6 +19,7 @@ export default function Home() {
       <TrustSection />
       <FeaturedSection />
       <CourseCarouselSection />
+      <PrivateTrainerSection />
       <EloClubSection />
       <FAQSection />
       <PreFooterCTASection />

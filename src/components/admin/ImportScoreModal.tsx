@@ -145,10 +145,10 @@ export function ImportScoreModal({ isOpen, onClose, exams, onComplete }: ImportS
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-2xl bg-white shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-lg rounded bg-white shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
           <h2 className="text-lg font-bold text-slate-800">Import Nilai Sertifikasi</h2>
-          <button onClick={onClose} className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors">
+          <button onClick={onClose} className="rounded p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors">
             <X size={20} />
           </button>
         </div>
@@ -161,7 +161,7 @@ export function ImportScoreModal({ isOpen, onClose, exams, onComplete }: ImportS
                 <select
                   value={examId}
                   onChange={e => setExamId(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-blue-500 outline-none transition-colors"
+                  className="w-full rounded border border-slate-200 px-4 py-3 text-sm focus:border-blue-500 outline-none transition-colors"
                 >
                   <option value="" disabled>-- Pilih Ujian --</option>
                   {exams.map(([id, title]) => (
@@ -176,13 +176,13 @@ export function ImportScoreModal({ isOpen, onClose, exams, onComplete }: ImportS
                   type="file"
                   accept=".xlsx,.xls,.csv"
                   onChange={e => setFile(e.target.files?.[0] || null)}
-                  className="w-full rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-600 file:mr-4 file:rounded-full file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-blue-700 hover:file:bg-blue-100"
+                  className="w-full rounded border border-dashed border-slate-300 p-4 text-sm text-slate-600 file:mr-4 file:rounded-full file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-blue-700 hover:file:bg-blue-100"
                 />
                 <p className="mt-2 text-xs text-slate-500">Maks. 5 MB. Wajib memiliki kolom <b>NIM</b>.</p>
               </div>
 
               {error && (
-                <div className="flex items-start gap-2 rounded-xl bg-red-50 p-3 text-sm text-red-700">
+                <div className="flex items-start gap-2 rounded bg-red-50 p-3 text-sm text-red-700">
                   <AlertTriangle size={16} className="mt-0.5 shrink-0" />
                   <p>{error}</p>
                 </div>
@@ -218,15 +218,15 @@ export function ImportScoreModal({ isOpen, onClose, exams, onComplete }: ImportS
                     />
                   </div>
                   <div className="grid grid-cols-3 gap-2 pt-2 text-center text-xs">
-                    <div className="rounded-lg bg-slate-50 p-2 border border-slate-100">
+                    <div className="rounded bg-slate-50 p-2 border border-slate-100">
                       <p className="text-slate-500">Total</p>
                       <p className="font-bold text-slate-800">{progress.total}</p>
                     </div>
-                    <div className="rounded-lg bg-emerald-50 p-2 border border-emerald-100">
+                    <div className="rounded bg-emerald-50 p-2 border border-emerald-100">
                       <p className="text-emerald-700">Berhasil</p>
                       <p className="font-bold text-emerald-800">{progress.success}</p>
                     </div>
-                    <div className="rounded-lg bg-red-50 p-2 border border-red-100">
+                    <div className="rounded bg-red-50 p-2 border border-red-100">
                       <p className="text-red-700">Gagal</p>
                       <p className="font-bold text-red-800">{progress.failed}</p>
                     </div>
@@ -235,7 +235,7 @@ export function ImportScoreModal({ isOpen, onClose, exams, onComplete }: ImportS
               )}
 
               {warnings.length > 0 && (
-                <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+                <div className="rounded border border-amber-200 bg-amber-50 p-4">
                   <p className="mb-2 text-xs font-bold text-amber-800">Peringatan dari Sistem:</p>
                   <ul className="list-disc pl-4 text-xs text-amber-700 space-y-1">
                     {warnings.map((w, i) => (
@@ -246,14 +246,14 @@ export function ImportScoreModal({ isOpen, onClose, exams, onComplete }: ImportS
               )}
 
               {error && (
-                <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                <div className="rounded border border-red-200 bg-red-50 p-4 text-sm text-red-700">
                   {error}
                 </div>
               )}
 
               {status === 'completed' && result && (
                 <div className="text-center">
-                  <button onClick={() => { onClose(); onComplete(); }} className="rounded-xl bg-blue-500 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-600">
+                  <button onClick={() => { onClose(); onComplete(); }} className="rounded bg-blue-500 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-600">
                     Selesai & Muat Ulang
                   </button>
                 </div>
@@ -267,7 +267,7 @@ export function ImportScoreModal({ isOpen, onClose, exams, onComplete }: ImportS
             <button
               onClick={handleUpload}
               disabled={!file || status === 'uploading'}
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-500 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-600 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded bg-blue-500 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-600 disabled:opacity-50"
             >
               {status === 'uploading' ? (
                 <><Loader2 size={16} className="animate-spin" /> Mengunggah...</>

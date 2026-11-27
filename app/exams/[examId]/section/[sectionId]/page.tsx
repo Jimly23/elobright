@@ -134,7 +134,7 @@ export default function SectionOnboardingPage() {
         <Link href={nextTarget} className='w-full mt-auto shrink-0'>
           <Button
             size="lg"
-            className="w-full bg-blue-500 text-white font-bold rounded-xl shadow-xl shadow-blue-200"
+            className="w-full bg-blue-500 text-white font-bold rounded shadow-xl shadow-blue-200"
           >
             Start Section
           </Button>

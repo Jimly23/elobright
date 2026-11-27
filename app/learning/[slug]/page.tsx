@@ -139,7 +139,7 @@ const Page = () => {
               <button
                 onClick={() => scroll('left')}
                 disabled={!canScrollLeft}
-                className={`w-12 h-12 flex items-center justify-center rounded-full border transition-all ${canScrollLeft
+                className={`w-12 h-12 flex items-center justify-center rounded border transition-all ${canScrollLeft
                   ? "bg-slate-900 text-white border-slate-900 hover:bg-black"
                   : "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
                   }`}
@@ -149,7 +149,7 @@ const Page = () => {
               <button
                 onClick={() => scroll('right')}
                 disabled={!canScrollRight}
-                className={`w-12 h-12 flex items-center justify-center rounded-full border transition-all ${canScrollRight
+                className={`w-12 h-12 flex items-center justify-center rounded border transition-all ${canScrollRight
                   ? "bg-slate-900 text-white border-slate-900 hover:bg-black"
                   : "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
                   }`}
@@ -172,7 +172,7 @@ const Page = () => {
                 className="min-w-[320px] md:min-w-[380px] group cursor-pointer"
               >
                 {/* Illustration Placeholder */}
-                <div className="relative aspect-[16/10] rounded-[24px] overflow-hidden mb-6 bg-slate-100 border border-slate-100 transition-transform duration-300 group-hover:-translate-y-2">
+                <div className="relative aspect-[16/10] rounded overflow-hidden mb-6 bg-slate-100 border border-slate-100 transition-transform duration-300 group-hover:-translate-y-2">
                   <img
                     src={course.image}
                     alt={course.title}
@@ -224,7 +224,7 @@ const Page = () => {
           <div className="flex flex-col lg:flex-row gap-8">
             {/* Sidebar Filter */}
             <aside className="w-full lg:w-64 flex-shrink-0">
-              <div className="bg-slate-50/50 rounded-[24px] p-6 border border-slate-100">
+              <div className="bg-slate-50/50 rounded p-6 border border-slate-100">
                 {filterCategories.map((group, idx) => (
                   <div key={idx} className={`${idx !== 0 ? 'mt-8' : ''}`}>
                     <div className="flex items-center justify-between mb-4">
@@ -247,7 +247,7 @@ const Page = () => {
                     </div>
                   </div>
                 ))}
-                <button className="w-full mt-10 py-4 bg-slate-900 text-white font-bold rounded-full hover:bg-black transition-colors">
+                <button className="w-full mt-10 py-4 bg-slate-900 text-white font-bold rounded hover:bg-black transition-colors">
                   Clear Filter
                 </button>
               </div>
@@ -259,7 +259,7 @@ const Page = () => {
                 {courses.map((course, index) => (
                   <div key={index} className="group cursor-pointer">
                     {/* Image Placeholder */}
-                    <div className="aspect-[4/3] bg-slate-200 rounded-[20px] mb-4 overflow-hidden transition-transform duration-300 group-hover:-translate-y-1 shadow-sm" />
+                    <div className="aspect-[4/3] bg-slate-200 rounded mb-4 overflow-hidden transition-transform duration-300 group-hover:-translate-y-1 shadow-sm" />
 
                     {/* Content */}
                     <div className="space-y-2">

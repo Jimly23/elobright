@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import Navbar from '@/src/components/Navbar'
 import { Book, CheckCircle2, ChevronDown, FileText, GraduationCap, Headset, Mic2, PenTool } from 'lucide-react';
 import { BookOpen, ArrowRight } from 'lucide-react';
@@ -23,35 +24,48 @@ const skills = [
 const courseData = [
   {
     id: 1,
+    slug: "advanced-english-toefl-ielts",
     title: "Advanced English For TOEFL & IELTS Preparation",
     level: "Advanced",
     rating: 4.9,
     reviews: "1.560",
-    image: "https://images.unsplash.com/photo-1544640808-32ca72ac7f37?q=80&w=800&auto=format&fit=crop",
+    image: "/course/Ielts&toefl.png",
   },
   {
     id: 2,
+    slug: "academic-english-skills",
     title: "Building Strong English Skills For Academic Use",
     level: "Intermediate",
     rating: 4.7,
     reviews: "980",
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop",
+    image: "/course/Grammar.png",
   },
   {
     id: 3,
+    slug: "english-foundations",
     title: "English Foundations For Daily Communication",
     level: "Beginner",
     rating: 4.8,
     reviews: "1.240",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800&auto=format&fit=crop",
+    image: "/course/Speaking.png",
   },
   {
     id: 4,
+    slug: "workplace-english",
     title: "Practical Business English for Professionals",
     level: "Intermediate",
     rating: 4.6,
     reviews: "850",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop",
+    image: "/course/BusinessEnglish.png",
+  },
+  {
+    id: 5,
+    slug: "vocabulary-builder",
+    title: "Build A Vocabulary That Sticks",
+    level: "Beginner",
+    rating: 4.8,
+    reviews: "860",
+    image: "/course/Vocabulary.png",
   },
 ];
 
@@ -111,7 +125,7 @@ const page = () => {
             {skills.map((skill, index) => (
               <div
                 key={index}
-                className="group relative flex flex-col items-center justify-center p-8 rounded-[24px] bg-gradient-to-b from-blue-100/60 to-blue-50/30 border border-blue-100/50 transition-all duration-300 hover:shadow-lg hover:shadow-blue-100 hover:-translate-y-1 cursor-pointer"
+                className="group relative flex flex-col items-center justify-center p-8 rounded bg-gradient-to-b from-blue-100/60 to-blue-50/30 border border-blue-100/50 transition-all duration-300 hover:shadow-lg hover:shadow-blue-100 hover:-translate-y-1 cursor-pointer"
               >
                 {/* Icon Circle */}
                 <div className="w-12 h-12 mb-4 rounded-full bg-blue-500 flex items-center justify-center shadow-md shadow-blue-200 group-hover:scale-110 transition-transform">
@@ -147,7 +161,7 @@ const page = () => {
               <button
                 onClick={() => scroll('left')}
                 disabled={!canScrollLeft}
-                className={`w-12 h-12 flex items-center justify-center rounded-full border transition-all ${canScrollLeft
+                className={`w-12 h-12 flex items-center justify-center rounded border transition-all ${canScrollLeft
                   ? "bg-slate-900 text-white border-slate-900 hover:bg-black"
                   : "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
                   }`}
@@ -157,7 +171,7 @@ const page = () => {
               <button
                 onClick={() => scroll('right')}
                 disabled={!canScrollRight}
-                className={`w-12 h-12 flex items-center justify-center rounded-full border transition-all ${canScrollRight
+                className={`w-12 h-12 flex items-center justify-center rounded border transition-all ${canScrollRight
                   ? "bg-slate-900 text-white border-slate-900 hover:bg-black"
                   : "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
                   }`}
@@ -175,16 +189,17 @@ const page = () => {
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {courseData.map((course) => (
-              <div
+              <Link
+                href={`/courses/${course.slug}`}
                 key={course.id}
-                className="min-w-[320px] md:min-w-[380px] group cursor-pointer"
+                className="min-w-[320px] md:min-w-[380px] group cursor-pointer block"
               >
                 {/* Illustration Placeholder */}
-                <div className="relative aspect-[16/10] rounded-[24px] overflow-hidden mb-6 bg-slate-100 border border-slate-100 transition-transform duration-300 group-hover:-translate-y-2">
+                <div className="relative aspect-video rounded overflow-hidden mb-6 bg-slate-100 border border-slate-100 transition-transform duration-300 group-hover:-translate-y-2">
                   <img
                     src={course.image}
                     alt={course.title}
-                    className="w-full h-full object-cover mix-blend-multiply opacity-90"
+                    className="w-full h-full object-cover"
                   />
                 </div>
 
@@ -213,7 +228,7 @@ const page = () => {
                 <h3 className="text-xl font-bold text-slate-900 leading-snug group-hover:text-blue-600 transition-colors">
                   {course.title}
                 </h3>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -238,7 +253,7 @@ const page = () => {
               <button
                 onClick={() => scroll('left')}
                 disabled={!canScrollLeft}
-                className={`w-12 h-12 flex items-center justify-center rounded-full border transition-all ${canScrollLeft
+                className={`w-12 h-12 flex items-center justify-center rounded border transition-all ${canScrollLeft
                   ? "bg-slate-900 text-white border-slate-900 hover:bg-black"
                   : "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
                   }`}
@@ -248,7 +263,7 @@ const page = () => {
               <button
                 onClick={() => scroll('right')}
                 disabled={!canScrollRight}
-                className={`w-12 h-12 flex items-center justify-center rounded-full border transition-all ${canScrollRight
+                className={`w-12 h-12 flex items-center justify-center rounded border transition-all ${canScrollRight
                   ? "bg-slate-900 text-white border-slate-900 hover:bg-black"
                   : "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
                   }`}
@@ -266,16 +281,17 @@ const page = () => {
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {courseData.map((course) => (
-              <div
+              <Link
+                href={`/courses/${course.slug}`}
                 key={course.id}
-                className="min-w-[320px] md:min-w-[380px] group cursor-pointer"
+                className="min-w-[320px] md:min-w-[380px] group cursor-pointer block"
               >
                 {/* Illustration Placeholder */}
-                <div className="relative aspect-[16/10] rounded-[24px] overflow-hidden mb-6 bg-slate-100 border border-slate-100 transition-transform duration-300 group-hover:-translate-y-2">
+                <div className="relative aspect-video rounded overflow-hidden mb-6 bg-slate-100 border border-slate-100 transition-transform duration-300 group-hover:-translate-y-2">
                   <img
                     src={course.image}
                     alt={course.title}
-                    className="w-full h-full object-cover mix-blend-multiply opacity-90"
+                    className="w-full h-full object-cover"
                   />
                 </div>
 
@@ -304,7 +320,7 @@ const page = () => {
                 <h3 className="text-xl font-bold text-slate-900 leading-snug group-hover:text-blue-600 transition-colors">
                   {course.title}
                 </h3>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -323,7 +339,7 @@ const page = () => {
           <div className="flex flex-col lg:flex-row gap-8">
             {/* Sidebar Filter */}
             <aside className="w-full lg:w-64 flex-shrink-0">
-              <div className="bg-slate-50/50 rounded-[24px] p-6 border border-slate-100">
+              <div className="bg-slate-50/50 rounded p-6 border border-slate-100">
                 {filterCategories.map((group, idx) => (
                   <div key={idx} className={`${idx !== 0 ? 'mt-8' : ''}`}>
                     <div className="flex items-center justify-between mb-4">
@@ -346,7 +362,7 @@ const page = () => {
                     </div>
                   </div>
                 ))}
-                <button className="w-full mt-10 py-4 bg-slate-900 text-white font-bold rounded-full hover:bg-black transition-colors">
+                <button className="w-full mt-10 py-4 bg-slate-900 text-white font-bold rounded hover:bg-black transition-colors">
                   Clear Filter
                 </button>
               </div>
@@ -358,7 +374,7 @@ const page = () => {
                 {courses.map((course, index) => (
                   <div key={index} className="group cursor-pointer">
                     {/* Image Placeholder */}
-                    <div className="aspect-[4/3] bg-slate-200 rounded-[20px] mb-4 overflow-hidden transition-transform duration-300 group-hover:-translate-y-1 shadow-sm" />
+                    <div className="aspect-[4/3] bg-slate-200 rounded mb-4 overflow-hidden transition-transform duration-300 group-hover:-translate-y-1 shadow-sm" />
 
                     {/* Content */}
                     <div className="space-y-2">

@@ -199,11 +199,11 @@ export function ManualScoreModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-2xl rounded bg-white shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
           <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-emerald-50 p-2 text-emerald-600">
+            <div className="rounded bg-emerald-50 p-2 text-emerald-600">
               <UserPlus size={18} />
             </div>
             <div>
@@ -214,7 +214,7 @@ export function ManualScoreModal({
           <button
             onClick={() => { if (status === 'success') onComplete(); onClose(); }}
             disabled={isFormDisabled}
-            className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors disabled:opacity-50"
+            className="rounded p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors disabled:opacity-50"
           >
             <X size={20} />
           </button>
@@ -230,7 +230,7 @@ export function ManualScoreModal({
                 <h3 className="text-lg font-bold text-slate-800">Skor Berhasil Dibuat!</h3>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+              <div className="rounded border border-slate-200 bg-slate-50 p-4 space-y-3">
                 <div className="grid grid-cols-2 gap-3 text-sm">
                   <div>
                     <p className="text-xs text-slate-500">Nama</p>
@@ -275,7 +275,7 @@ export function ManualScoreModal({
               <div className="text-center">
                 <button
                   onClick={() => { onComplete(); onClose(); }}
-                  className="rounded-xl bg-blue-500 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-600"
+                  className="rounded bg-blue-500 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-blue-600"
                 >
                   Selesai &amp; Muat Ulang
                 </button>
@@ -302,7 +302,7 @@ export function ManualScoreModal({
                       placeholder="Budi Santoso"
                       maxLength={255}
                       required
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
+                      className="mt-1.5 w-full rounded border border-slate-200 px-3 py-2.5 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
                     />
                   </label>
                   <label className="block">
@@ -317,7 +317,7 @@ export function ManualScoreModal({
                       placeholder="budi@example.com"
                       maxLength={255}
                       required
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
+                      className="mt-1.5 w-full rounded border border-slate-200 px-3 py-2.5 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
                     />
                   </label>
                   <label className="block">
@@ -332,7 +332,7 @@ export function ManualScoreModal({
                       placeholder="23SA21A045"
                       maxLength={50}
                       required
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
+                      className="mt-1.5 w-full rounded border border-slate-200 px-3 py-2.5 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
                     />
                   </label>
                   <label className="block">
@@ -344,7 +344,7 @@ export function ManualScoreModal({
                       disabled={isFormDisabled}
                       placeholder="08123456789"
                       maxLength={50}
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
+                      className="mt-1.5 w-full rounded border border-slate-200 px-3 py-2.5 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
                     />
                   </label>
                   <label className="block sm:col-span-2">
@@ -356,7 +356,7 @@ export function ManualScoreModal({
                       disabled={isFormDisabled}
                       placeholder="Teknik Informatika"
                       maxLength={255}
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
+                      className="mt-1.5 w-full rounded border border-slate-200 px-3 py-2.5 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
                     />
                   </label>
                 </div>
@@ -375,7 +375,7 @@ export function ManualScoreModal({
                       onChange={(e) => handleExamChange(e.target.value)}
                       disabled={isFormDisabled}
                       required
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 disabled:opacity-50"
+                      className="mt-1.5 w-full rounded border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 disabled:opacity-50"
                     >
                       <option value="" disabled>-- Pilih Ujian --</option>
                       {exams.map(([id, title]) => (
@@ -392,7 +392,7 @@ export function ManualScoreModal({
                       disabled={isFormDisabled}
                       placeholder="G5"
                       maxLength={50}
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
+                      className="mt-1.5 w-full rounded border border-slate-200 px-3 py-2.5 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
                     />
                   </label>
                 </div>
@@ -412,7 +412,7 @@ export function ManualScoreModal({
                 ) : sections.length > 0 ? (
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
                     {sections.map((section) => (
-                      <label key={section.id} className="rounded-xl border border-slate-200 p-3">
+                      <label key={section.id} className="rounded border border-slate-200 p-3">
                         <span className="block text-xs font-bold text-slate-700">{section.title}</span>
                         <input
                           type="number"
@@ -428,13 +428,13 @@ export function ManualScoreModal({
                           }
                           disabled={isFormDisabled}
                           placeholder="0–100"
-                          className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
+                          className="mt-2 w-full rounded border border-slate-200 px-3 py-2 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
                         />
                       </label>
                     ))}
                   </div>
                 ) : examId ? (
-                  <p className="mt-3 rounded-xl bg-slate-50 p-3 text-xs text-slate-500">
+                  <p className="mt-3 rounded bg-slate-50 p-3 text-xs text-slate-500">
                     Ujian ini tidak memiliki section.
                   </p>
                 ) : null}
@@ -449,7 +449,7 @@ export function ManualScoreModal({
                 {definitions.length > 0 ? (
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
                     {definitions.map((def) => (
-                      <label key={def.id} className="rounded-xl border border-slate-200 p-3">
+                      <label key={def.id} className="rounded border border-slate-200 p-3">
                         <span className="block text-xs font-bold text-slate-700">{def.scoreName}</span>
                         <span className="block text-[11px] text-slate-400">Bobot: {def.weight}</span>
                         <input
@@ -466,13 +466,13 @@ export function ManualScoreModal({
                           }
                           disabled={isFormDisabled}
                           placeholder="0–100"
-                          className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
+                          className="mt-2 w-full rounded border border-slate-200 px-3 py-2 text-sm outline-none placeholder:text-slate-300 focus:border-blue-500 disabled:opacity-50"
                         />
                       </label>
                     ))}
                   </div>
                 ) : (
-                  <p className="mt-3 rounded-xl bg-slate-50 p-3 text-xs text-slate-500">
+                  <p className="mt-3 rounded bg-slate-50 p-3 text-xs text-slate-500">
                     Belum ada definisi skor tambahan.
                   </p>
                 )}
@@ -480,7 +480,7 @@ export function ManualScoreModal({
 
               {/* Error */}
               {error && (
-                <div className="whitespace-pre-line flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                <div className="whitespace-pre-line flex items-start gap-2 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
                   <AlertTriangle size={16} className="mt-0.5 shrink-0" />
                   <p>{error}</p>
                 </div>
@@ -496,7 +496,7 @@ export function ManualScoreModal({
               type="button"
               onClick={onClose}
               disabled={isFormDisabled}
-              className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+              className="rounded border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
             >
               Batal
             </button>
@@ -504,7 +504,7 @@ export function ManualScoreModal({
               type="submit"
               form="manual-score-form"
               disabled={isFormDisabled}
-              className="flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="flex items-center justify-center gap-2 rounded bg-emerald-500 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {isFormDisabled ? (
                 <Loader2 size={16} className="animate-spin" />

@@ -338,8 +338,8 @@ export default function ExamIntroductionPage() {
         {/* Test Icons Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8">
           {testSections.map((item, index) => (
-            <div key={index} className="flex flex-col items-center text-center p-3 rounded-[16px] bg-white/50 border border-white/60 shadow-sm transition-all hover:bg-white/70">
-              <div className="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-[12px] flex items-center justify-center mb-2 md:mb-3 shadow-md shadow-blue-300">
+            <div key={index} className="flex flex-col items-center text-center p-3 rounded bg-white/50 border border-white/60 shadow-sm transition-all hover:bg-white/70">
+              <div className="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded flex items-center justify-center mb-2 md:mb-3 shadow-md shadow-blue-300">
                 {item.icon}
               </div>
               <h3 className="font-bold text-slate-800 text-[11px] md:text-[13px] leading-tight">
@@ -353,7 +353,7 @@ export default function ExamIntroductionPage() {
         </div>
 
         {/* Instructions List */}
-        <div className="bg-white/40 border border-white/60 rounded-[20px] p-4 md:p-6 mb-6 md:mb-8 shadow-sm">
+        <div className="bg-white/40 border border-white/60 rounded p-4 md:p-6 mb-6 md:mb-8 shadow-sm">
           <ul className="space-y-3 md:space-y-4 text-slate-700 text-[11px] md:text-[13px] leading-relaxed">
             {[
               "Check you will have enough time to complete the whole test before you begin. Once you begin the test, you cannot pause the timer or restart the test. You can take very short breaks between test sections if needed. These breaks are also timed.",
@@ -376,7 +376,7 @@ export default function ExamIntroductionPage() {
           <button
             onClick={handleStart}
             disabled={sections.length === 0 || loading || isCheckingHistory || isCompleted}
-            className="w-full md:w-2/3 py-3.5 md:py-4 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold text-sm md:text-base rounded-xl shadow-lg shadow-blue-200 transition-all active:scale-[0.98] focus:ring-4 focus:ring-blue-200 outline-none disabled:opacity-50 disabled:active:scale-100 disabled:shadow-none"
+            className="w-full md:w-2/3 py-3.5 md:py-4 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold text-sm md:text-base rounded shadow-lg shadow-blue-200 transition-all active:scale-[0.98] focus:ring-4 focus:ring-blue-200 outline-none disabled:opacity-50 disabled:active:scale-100 disabled:shadow-none"
           >
             {loading || isCheckingHistory ? (
               <span className="flex items-center justify-center gap-2">
@@ -399,7 +399,7 @@ export default function ExamIntroductionPage() {
       {/* ── Popup Modal: Program Studi & Kelompok ── */}
       {!showIntro && !isCheckingHistory && !isCompleted && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
-          <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-300">
+          <div className="relative w-full max-w-md bg-white rounded shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-300">
             {/* Header */}
             <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-5 md:px-8 md:py-6">
               <h2 className="text-lg md:text-xl font-bold text-white">Informasi Peserta</h2>
@@ -409,7 +409,7 @@ export default function ExamIntroductionPage() {
             {/* Body */}
             <div className="px-6 py-6 md:px-8 md:py-8">
               {formError && (
-                <div className="mb-5 p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs md:text-sm font-medium">
+                <div className="mb-5 p-3 rounded bg-red-50 border border-red-200 text-red-600 text-xs md:text-sm font-medium">
                   {formError}
                 </div>
               )}
@@ -423,7 +423,7 @@ export default function ExamIntroductionPage() {
                     onChange={(e) => setStudyProgram(e.target.value)}
                     placeholder="Contoh: Informatika"
                     required
-                    className="w-full px-4 py-3 text-sm md:text-base text-slate-700 bg-slate-50 rounded-xl border border-slate-200 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all placeholder:text-slate-400"
+                    className="w-full px-4 py-3 text-sm md:text-base text-slate-700 bg-slate-50 rounded border border-slate-200 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all placeholder:text-slate-400"
                   />
                 </div>
                 <div>
@@ -434,7 +434,7 @@ export default function ExamIntroductionPage() {
                     onChange={(e) => setGroupNumber(e.target.value)}
                     placeholder="Contoh: 3"
                     required
-                    className="w-full px-4 py-3 text-sm md:text-base text-slate-700 bg-slate-50 rounded-xl border border-slate-200 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all placeholder:text-slate-400"
+                    className="w-full px-4 py-3 text-sm md:text-base text-slate-700 bg-slate-50 rounded border border-slate-200 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all placeholder:text-slate-400"
                   />
                 </div>
               </div>
@@ -450,7 +450,7 @@ export default function ExamIntroductionPage() {
                   if (trimGN.length > 50) { setFormError('Kelompok/Kelas maksimal 50 karakter'); return; }
                   setShowIntro(true);
                 }}
-                className="w-full mt-6 py-3.5 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold text-sm md:text-base rounded-xl shadow-lg shadow-blue-200 transition-all active:scale-[0.98] focus:ring-4 focus:ring-blue-200 outline-none"
+                className="w-full mt-6 py-3.5 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold text-sm md:text-base rounded shadow-lg shadow-blue-200 transition-all active:scale-[0.98] focus:ring-4 focus:ring-blue-200 outline-none"
               >
                 Lanjutkan
               </button>

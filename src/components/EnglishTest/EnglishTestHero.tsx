@@ -95,7 +95,7 @@ const EnglishTestHero = ({ title = 'TOEFL', url = '#', examData }: EnglishTestHe
 
           {/* Right Content: Test Preview Card */}
           <div className="relative group">
-            <div className="bg-white rounded-[40px] p-8 shadow-2xl shadow-blue-100 border border-blue-50/50 relative overflow-hidden">
+            <div className="bg-white rounded p-8 shadow-2xl shadow-blue-100 border border-blue-50/50 relative overflow-hidden">
               {/* Card Background (Sky) */}
               <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-blue-200/40 to-white -z-10" />
 
@@ -129,9 +129,9 @@ const EnglishTestHero = ({ title = 'TOEFL', url = '#', examData }: EnglishTestHe
             </div>
 
             {/* Small Brand Tag Overlay */}
-            <div className="absolute -top-4 -left-4 w-10 h-10 bg-white rounded-xl flex items-center justify-center ">
+            <div className="absolute -top-4 -left-4 w-10 h-10 bg-white rounded flex items-center justify-center ">
               <Image
-                src="/logo/logo-fixx.png"
+                src="/logo/logo-new-fix.jpeg"
                 alt="Logo"
                 width={100}
                 height={100}

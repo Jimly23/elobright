@@ -83,7 +83,7 @@ export default function Page({ onStart }: { onStart: () => void }) {
         </div>
       </div>
 
-      <div className="relative z-10 w-full max-w-md bg-white rounded-[40px] shadow-2xl shadow-blue-200/50 overflow-hidden mx-6">
+      <div className="relative z-10 w-full max-w-md bg-white rounded shadow-2xl shadow-blue-200/50 overflow-hidden mx-6">
         <div className="pt-10 bg-gradient-to-b from-blue-200 to-white relative flex flex-col items-center justify-end pb-6">
           <div className="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/clouds.png')]" />
           <h1 className="text-3xl font-bold text-slate-900 relative z-10">Get Ready</h1>
@@ -116,7 +116,7 @@ export default function Page({ onStart }: { onStart: () => void }) {
             <button
               onClick={handleStart}
               disabled={loading}
-              className="w-full py-4 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-bold rounded-2xl shadow-lg shadow-blue-200 transition-all active:scale-[0.98] text-lg"
+              className="w-full py-4 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-bold rounded shadow-lg shadow-blue-200 transition-all active:scale-[0.98] text-lg"
             >
               {loading ? 'Starting...' : 'Start'}
             </button>

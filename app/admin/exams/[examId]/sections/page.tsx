@@ -208,7 +208,7 @@ export default function AdminExamSectionsPage() {
             <ArrowLeft size={16} /> Kembali ke Ujian
           </Link>
           <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-3">
-            <div className="p-2 bg-indigo-50 rounded-xl">
+            <div className="p-2 bg-indigo-50 rounded">
               <Layers size={22} className="text-indigo-600" />
             </div>
             Kelola Bagian
@@ -219,7 +219,7 @@ export default function AdminExamSectionsPage() {
         </div>
         <button
           onClick={openCreateModal}
-          className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl transition-all shadow-sm"
+          className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded transition-all shadow-sm"
         >
           <Plus size={18} />
           Buat Bagian Baru
@@ -228,13 +228,13 @@ export default function AdminExamSectionsPage() {
 
       {/* Alerts */}
       {error && (
-        <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm font-medium flex items-center gap-2">
+        <div className="p-3 rounded bg-red-50 border border-red-200 text-red-600 text-sm font-medium flex items-center gap-2">
           <AlertTriangle size={16} />
           {error}
         </div>
       )}
       {successMsg && (
-        <div className="p-3 rounded-xl bg-green-50 border border-green-200 text-green-600 text-sm font-medium flex items-center gap-2">
+        <div className="p-3 rounded bg-green-50 border border-green-200 text-green-600 text-sm font-medium flex items-center gap-2">
           <CheckCircle2 size={16} />
           {successMsg}
         </div>
@@ -242,7 +242,7 @@ export default function AdminExamSectionsPage() {
 
       {/* Sections List */}
       {!loading && sections.length > 0 && (
-        <div className={`rounded-xl border p-4 text-sm ${explicitWeight > 1 ? 'border-red-200 bg-red-50 text-red-700' : 'border-indigo-200 bg-indigo-50 text-indigo-700'}`}>
+        <div className={`rounded border p-4 text-sm ${explicitWeight > 1 ? 'border-red-200 bg-red-50 text-red-700' : 'border-indigo-200 bg-indigo-50 text-indigo-700'}`}>
           <p className="font-bold">Total bobot eksplisit: {explicitWeight.toFixed(2)} ({(explicitWeight * 100).toFixed(0)}%)</p>
           <p className="mt-1 text-xs">
             {explicitWeight > 1
@@ -255,7 +255,7 @@ export default function AdminExamSectionsPage() {
           </p>
         </div>
       )}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div className="bg-white rounded shadow-sm border border-slate-100 overflow-hidden">
         {loading ? (
           <div className="p-12 flex flex-col items-center gap-4">
             <Loader2 size={40} className="text-indigo-500 animate-spin" />
@@ -263,7 +263,7 @@ export default function AdminExamSectionsPage() {
           </div>
         ) : sortedSections.length === 0 ? (
           <div className="p-12 flex flex-col items-center text-center">
-            <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-4">
+            <div className="w-16 h-16 bg-slate-50 rounded flex items-center justify-center mb-4">
               <Layers size={32} className="text-slate-300" />
             </div>
             <h3 className="text-lg font-bold text-slate-700 mb-2">Bagian Tidak Ditemukan</h3>
@@ -313,7 +313,7 @@ export default function AdminExamSectionsPage() {
                       <p className="text-xs text-slate-500 mt-1 truncate max-w-[200px]">{s.description}</p>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="inline-flex px-2.5 py-1 bg-amber-50 text-amber-700 font-bold text-xs rounded-lg uppercase tracking-wider">
+                      <span className="inline-flex px-2.5 py-1 bg-amber-50 text-amber-700 font-bold text-xs rounded uppercase tracking-wider">
                         {s.type}
                       </span>
                     </td>
@@ -328,21 +328,21 @@ export default function AdminExamSectionsPage() {
                       <div className="flex items-center justify-end gap-2">
                         <Link
                           href={`/admin/exams/${examId}/sections/${s.id}/questions`}
-                          className="p-2 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all"
+                          className="p-2 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded transition-all"
                           title="Kelola Pertanyaan"
                         >
                           <MessageSquare size={18} />
                         </Link>
                         <button
                           onClick={() => openEditModal(s)}
-                          className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all"
+                          className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded transition-all"
                           title="Edit Bagian"
                         >
                           <Pencil size={18} />
                         </button>
                         <button
                           onClick={() => handleDelete(s.id)}
-                          className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
+                          className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded transition-all"
                           title="Hapus Bagian"
                         >
                           <Trash2 size={18} />
@@ -360,7 +360,7 @@ export default function AdminExamSectionsPage() {
       {/* Create / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto flex flex-col">
+          <div className="bg-white rounded shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto flex flex-col">
             <div className="p-6 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
               <div>
                 <h3 className="text-xl font-bold text-slate-900">
@@ -370,7 +370,7 @@ export default function AdminExamSectionsPage() {
                   Konfigurasikan detail bagian untuk ujian ini.
                 </p>
               </div>
-              <button onClick={closeModal} className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+              <button onClick={closeModal} className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded transition-colors">
                 <X size={20} />
               </button>
             </div>
@@ -385,7 +385,7 @@ export default function AdminExamSectionsPage() {
                   value={formData.title}
                   onChange={handleInputChange}
                   placeholder="e.g. Reading Comprehension"
-                  className="w-full px-4 py-2.5 text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all"
+                  className="w-full px-4 py-2.5 text-sm text-slate-900 rounded border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all"
                 />
               </div>
 
@@ -397,7 +397,7 @@ export default function AdminExamSectionsPage() {
                   value={formData.description}
                   onChange={handleInputChange}
                   placeholder="Instruksi atau detail untuk bagian ini..."
-                  className="w-full px-4 py-2.5 text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all resize-none"
+                  className="w-full px-4 py-2.5 text-sm text-slate-900 rounded border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all resize-none"
                 />
               </div>
 
@@ -411,7 +411,7 @@ export default function AdminExamSectionsPage() {
                     min="1"
                     value={formData.durationMinutes}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all"
+                    className="w-full px-4 py-2.5 text-sm text-slate-900 rounded border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all"
                   />
                 </div>
                 <div>
@@ -427,7 +427,7 @@ export default function AdminExamSectionsPage() {
                     value={formData.weight ?? ''}
                     onChange={(e) => setFormData((prev) => ({ ...prev, weight: e.target.value === '' ? null : Number(e.target.value) }))}
                     placeholder="Otomatis (bagi rata sisa bobot)"
-                    className="w-full px-4 py-2.5 text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all"
+                    className="w-full px-4 py-2.5 text-sm text-slate-900 rounded border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all"
                   />
                   <p className="mt-1.5 text-xs text-slate-500">Rentang 0–1. Kosong berarti backend membagi sisa bobot secara rata.</p>
                 </div>
@@ -437,14 +437,14 @@ export default function AdminExamSectionsPage() {
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition-all"
+                  className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded transition-all"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={formLoading}
-                  className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-bold text-sm rounded-xl transition-all"
+                  className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-bold text-sm rounded transition-all"
                 >
                   {formLoading ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                   {isEditing ? 'Simpan Perubahan' : 'Buat Bagian'}

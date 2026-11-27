@@ -148,12 +148,12 @@ export default function CountdownPopup() {
       aria-modal="true"
       aria-labelledby="certification-countdown-title"
     >
-      <div className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-white/15 bg-white p-6 text-center shadow-2xl sm:p-10">
+      <div className="relative w-full max-w-xl overflow-hidden rounded border border-white/15 bg-white p-6 text-center shadow-2xl sm:p-10">
         <div className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-blue-100/70 blur-2xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-20 h-52 w-52 rounded-full bg-cyan-100/70 blur-2xl" />
 
         <div className="relative">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-lg shadow-blue-200">
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-lg shadow-blue-200">
             <CalendarDays size={30} />
           </div>
 
@@ -171,7 +171,7 @@ export default function CountdownPopup() {
 
           <div className="my-7 grid grid-cols-4 gap-2 sm:gap-3" aria-label="Waktu menuju pembukaan ujian">
             {countdownItems.map((item) => (
-              <div key={item.label} className="rounded-2xl border border-slate-200 bg-slate-50 px-1 py-3 sm:py-4">
+              <div key={item.label} className="rounded border border-slate-200 bg-slate-50 px-1 py-3 sm:py-4">
                 <div className="font-mono text-2xl font-black tabular-nums text-blue-600 sm:text-3xl">
                   {item.value.toString().padStart(2, "0")}
                 </div>
@@ -190,7 +190,7 @@ export default function CountdownPopup() {
           <button
             type="button"
             onClick={handleBackToLogin}
-            className="mx-auto mt-6 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-600 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
+            className="mx-auto mt-6 inline-flex items-center justify-center gap-2 rounded border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-600 transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
           >
             <ArrowLeft size={16} /> Kembali ke Login
           </button>

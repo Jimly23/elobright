@@ -39,7 +39,7 @@ export default function SectionIntroPage({ sectionName, duration, questionCount,
       </div>
 
       {/* Card */}
-      <div className="relative z-10 w-full max-w-md bg-white rounded-[40px] shadow-2xl shadow-blue-200/50 overflow-hidden mx-6">
+      <div className="relative z-10 w-full max-w-md bg-white rounded shadow-2xl shadow-blue-200/50 overflow-hidden mx-6">
         {/* Header */}
         <div className="pt-10 bg-gradient-to-b from-blue-200 to-white relative flex flex-col items-center justify-end pb-6">
           <div className="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/clouds.png')]" />

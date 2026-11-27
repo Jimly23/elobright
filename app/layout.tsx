@@ -1,27 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import localFont from "next/font/local"; // 1. Import localFont
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-// 2. Konfigurasi Font Satoshi
-const satoshi = localFont({
-  src: [
-    {
-      path: "../public/fonts/Satoshi-Variable.ttf", // Sesuaikan dengan nama file Anda
-      weight: "100 900", // Jika file-nya 'Variable', pakai range ini
-    },
-  ],
-  variable: "--font-satoshi",
-});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Plus Jakarta Sans is used as the single typeface across the whole app.
+const jakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jakarta",
 });
 
 export const metadata: Metadata = {
@@ -38,9 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${satoshi.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${jakartaSans.variable} font-sans antialiased`}>
         <CountdownPopup />
         {children}
       </body>

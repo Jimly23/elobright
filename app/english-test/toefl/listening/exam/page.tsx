@@ -138,7 +138,7 @@ export default function Page() {
 
       {/* Main Content */}
       <main className="relative mt-20 z-10 flex-1 flex items-center justify-center p-6">
-        <div className="w-full max-w-5xl bg-white rounded-[32px] shadow-2xl shadow-blue-200/40 border border-slate-50 flex flex-col md:flex-row overflow-hidden min-h-[500px]">
+        <div className="w-full max-w-5xl bg-white rounded shadow-2xl shadow-blue-200/40 border border-slate-50 flex flex-col md:flex-row overflow-hidden min-h-[500px]">
 
           {/* Left Side: Audio Player & Instruction */}
           <div className="flex-1 p-8 md:p-12 border-r border-slate-100 flex flex-col justify-center">
@@ -160,7 +160,7 @@ export default function Page() {
             <div className="flex items-center gap-6">
               <button
                 onClick={() => setIsPlaying(!isPlaying)}
-                className="w-16 h-16 rounded-full border-4 border-blue-100 flex items-center justify-center text-blue-500 hover:scale-105 transition-transform"
+                className="w-16 h-16 rounded border-4 border-blue-100 flex items-center justify-center text-blue-500 hover:scale-105 transition-transform"
               >
                 {isPlaying ? <Pause fill="currentColor" /> : <Play fill="currentColor" className="ml-1" />}
               </button>
@@ -180,7 +180,7 @@ export default function Page() {
               {!loading && options.map((option) => (
                 <label
                   key={option.id}
-                  className={`flex items-center gap-4 p-5 rounded-2xl border-2 cursor-pointer transition-all duration-200 ${
+                  className={`flex items-center gap-4 p-5 rounded border-2 cursor-pointer transition-all duration-200 ${
                     selectedOption === option.id
                       ? 'border-blue-500 bg-blue-500 text-white shadow-lg shadow-blue-100'
                       : 'border-slate-100 bg-white text-slate-600 hover:border-blue-200 hover:bg-slate-50'
@@ -212,7 +212,7 @@ export default function Page() {
               <button 
                 onClick={handleContinue}
                 disabled={!selectedOption || submitting}
-                className="px-12 py-4 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-2xl shadow-xl shadow-blue-200 transition-all active:scale-95 disabled:bg-slate-300 disabled:active:scale-100"
+                className="px-12 py-4 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded shadow-xl shadow-blue-200 transition-all active:scale-95 disabled:bg-slate-300 disabled:active:scale-100"
               >
                 {submitting ? 'Submitting...' : 'Continue'}
               </button>

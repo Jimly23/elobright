@@ -20,7 +20,7 @@ export default function FooterSection() {
           <div className="max-w-md space-y-6">
             <div className="flex items-center gap-2">
               <div className="w-9 h-9 flex items-center justify-center">
-                <Image src="/logo/logo-icon.jpg" alt="Logo" width={100} height={100} />
+                <Image src="/logo/logo-new-fix.jpeg" alt="Logo" width={100} height={100} />
               </div>
               <span className="text-xl font-bold text-slate-900 tracking-tight">Elobright</span>
             </div>
@@ -49,7 +49,7 @@ export default function FooterSection() {
               <Link
                 key={idx}
                 href={social.href}
-                className="w-10 h-10 flex items-center justify-center rounded-full bg-blue-500 text-white hover:bg-blue-600 transition-all shadow-md shadow-blue-100"
+                className="w-10 h-10 flex items-center justify-center rounded bg-blue-500 text-white hover:bg-blue-600 transition-all shadow-md shadow-blue-100"
               >
                 {social.icon}
               </Link>

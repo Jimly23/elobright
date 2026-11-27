@@ -158,7 +158,7 @@ export default function AdminOptionsPage() {
             <ArrowLeft size={16} /> Kembali ke Pertanyaan
           </Link>
           <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-3">
-            <div className="p-2 bg-amber-50 rounded-xl">
+            <div className="p-2 bg-amber-50 rounded">
               <ListChecks size={22} className="text-amber-600" />
             </div>
             Kelola Opsi
@@ -169,7 +169,7 @@ export default function AdminOptionsPage() {
         </div>
         <button
           onClick={openCreateModal}
-          className="flex items-center gap-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm rounded-xl transition-all shadow-sm"
+          className="flex items-center gap-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm rounded transition-all shadow-sm"
         >
           <Plus size={18} />
           Tambah Opsi
@@ -178,20 +178,20 @@ export default function AdminOptionsPage() {
 
       {/* Alerts */}
       {error && (
-        <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm font-medium flex items-center gap-2">
+        <div className="p-3 rounded bg-red-50 border border-red-200 text-red-600 text-sm font-medium flex items-center gap-2">
           <AlertTriangle size={16} />
           {error}
         </div>
       )}
       {successMsg && (
-        <div className="p-3 rounded-xl bg-green-50 border border-green-200 text-green-600 text-sm font-medium flex items-center gap-2">
+        <div className="p-3 rounded bg-green-50 border border-green-200 text-green-600 text-sm font-medium flex items-center gap-2">
           <CheckCircle2 size={16} />
           {successMsg}
         </div>
       )}
 
       {/* Options List */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div className="bg-white rounded shadow-sm border border-slate-100 overflow-hidden">
         {loading ? (
           <div className="p-12 flex flex-col items-center gap-4">
             <Loader2 size={40} className="text-amber-500 animate-spin" />
@@ -199,7 +199,7 @@ export default function AdminOptionsPage() {
           </div>
         ) : sortedOptions.length === 0 ? (
           <div className="p-12 flex flex-col items-center text-center">
-            <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-4">
+            <div className="w-16 h-16 bg-slate-50 rounded flex items-center justify-center mb-4">
               <ListChecks size={32} className="text-slate-300" />
             </div>
             <h3 className="text-lg font-bold text-slate-700 mb-2">Opsi Tidak Ditemukan</h3>
@@ -232,11 +232,11 @@ export default function AdminOptionsPage() {
                     </td>
                     <td className="px-6 py-4">
                       {opt.isCorrect ? (
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-100 text-green-700 font-bold text-xs rounded-lg uppercase tracking-wider">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-green-100 text-green-700 font-bold text-xs rounded uppercase tracking-wider">
                           <CheckCircle2 size={14} /> Jawaban Benar
                         </span>
                       ) : (
-                        <span className="inline-flex px-2.5 py-1 bg-slate-100 text-slate-500 font-bold text-xs rounded-lg uppercase tracking-wider">
+                        <span className="inline-flex px-2.5 py-1 bg-slate-100 text-slate-500 font-bold text-xs rounded uppercase tracking-wider">
                           Pengecoh
                         </span>
                       )}
@@ -245,14 +245,14 @@ export default function AdminOptionsPage() {
                       <div className="flex items-center justify-end gap-2">
                         <button
                           onClick={() => openEditModal(opt)}
-                          className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all"
+                          className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded transition-all"
                           title="Edit Opsi"
                         >
                           <Pencil size={18} />
                         </button>
                         <button
                           onClick={() => handleDelete(opt.id)}
-                          className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
+                          className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded transition-all"
                           title="Hapus Opsi"
                         >
                           <Trash2 size={18} />
@@ -270,14 +270,14 @@ export default function AdminOptionsPage() {
       {/* Create / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-xl w-full flex flex-col">
+          <div className="bg-white rounded shadow-2xl max-w-xl w-full flex flex-col">
             <div className="p-6 border-b border-slate-100 flex items-center justify-between">
               <div>
                 <h3 className="text-xl font-bold text-slate-900">
                   {isEditing ? 'Edit Opsi' : 'Tambah Opsi Baru'}
                 </h3>
               </div>
-              <button onClick={closeModal} className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+              <button onClick={closeModal} className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded transition-colors">
                 <X size={20} />
               </button>
             </div>
@@ -291,12 +291,12 @@ export default function AdminOptionsPage() {
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   placeholder="e.g. Technology is harmful to society"
-                  className="w-full px-4 py-2.5 text-sm text-slate-900 rounded-xl border border-slate-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 outline-none transition-all resize-none"
+                  className="w-full px-4 py-2.5 text-sm text-slate-900 rounded border border-slate-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 outline-none transition-all resize-none"
                 />
               </div>
 
               <div>
-                <label className="flex items-center gap-3 p-4 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-colors">
+                <label className="flex items-center gap-3 p-4 border border-slate-200 rounded cursor-pointer hover:bg-slate-50 transition-colors">
                   <input
                     type="checkbox"
                     checked={isCorrect}
@@ -314,14 +314,14 @@ export default function AdminOptionsPage() {
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition-all"
+                  className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded transition-all"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={formLoading}
-                  className="flex items-center gap-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-700 disabled:bg-amber-400 text-white font-bold text-sm rounded-xl transition-all"
+                  className="flex items-center gap-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-700 disabled:bg-amber-400 text-white font-bold text-sm rounded transition-all"
                 >
                   {formLoading ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                   {isEditing ? 'Simpan Perubahan' : 'Buat Opsi'}

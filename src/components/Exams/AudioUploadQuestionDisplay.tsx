@@ -112,14 +112,14 @@ export default function AudioUploadQuestionDisplay({ question, currentIndex, onN
         {/* Recording & Upload Area */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
           {/* Opsi 1: Rekam Mikrofon */}
-          <div className="p-6 rounded-2xl border-2 border-dashed border-blue-100 bg-blue-50/30 flex flex-col items-center justify-center gap-4">
+          <div className="p-6 rounded border-2 border-dashed border-blue-100 bg-blue-50/30 flex flex-col items-center justify-center gap-4">
             <span className="text-xs font-bold text-blue-600 uppercase">Option 1: Record</span>
             {!isRecording ? (
-              <button disabled={submitting} onClick={startRecording} className="w-16 h-16 bg-blue-500 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform disabled:bg-slate-300">
+              <button disabled={submitting} onClick={startRecording} className="w-16 h-16 bg-blue-500 text-white rounded flex items-center justify-center shadow-lg hover:scale-105 transition-transform disabled:bg-slate-300">
                 <Mic size={28} />
               </button>
             ) : (
-              <button onClick={stopRecording} className="w-16 h-16 bg-red-500 text-white rounded-full flex items-center justify-center animate-pulse">
+              <button onClick={stopRecording} className="w-16 h-16 bg-red-500 text-white rounded flex items-center justify-center animate-pulse">
                 <StopCircle size={28} />
               </button>
             )}
@@ -127,10 +127,10 @@ export default function AudioUploadQuestionDisplay({ question, currentIndex, onN
           </div>
 
           {/* Opsi 2: Upload File */}
-          <div className="p-6 rounded-2xl border-2 border-dashed border-slate-100 bg-slate-50/30 flex flex-col items-center justify-center gap-4">
+          <div className="p-6 rounded border-2 border-dashed border-slate-100 bg-slate-50/30 flex flex-col items-center justify-center gap-4">
             <span className="text-xs font-bold text-slate-500 uppercase">Option 2: Upload</span>
             <input type="file" accept="audio/*" className="hidden" ref={fileInputRef} onChange={handleFileUpload} disabled={submitting} />
-            <button disabled={submitting} onClick={() => fileInputRef.current?.click()} className="w-16 h-16 bg-white border border-slate-200 text-slate-400 rounded-full flex items-center justify-center hover:bg-slate-50 transition-colors disabled:bg-slate-100">
+            <button disabled={submitting} onClick={() => fileInputRef.current?.click()} className="w-16 h-16 bg-white border border-slate-200 text-slate-400 rounded flex items-center justify-center hover:bg-slate-50 transition-colors disabled:bg-slate-100">
               <Upload size={28} />
             </button>
             <p className="text-[11px] text-slate-400 font-medium">{uploadedFile ? uploadedFile.name : 'Select MP3/WAV File'}</p>
@@ -139,7 +139,7 @@ export default function AudioUploadQuestionDisplay({ question, currentIndex, onN
 
         {/* Audio Preview Player */}
         {audioUrl && (
-          <div className="mb-10 p-4 bg-slate-800 rounded-2xl flex items-center gap-4 shadow-xl">
+          <div className="mb-10 p-4 bg-slate-800 rounded flex items-center gap-4 shadow-xl">
             <div className="text-blue-400"><Volume2 size={20} /></div>
             <audio controls src={audioUrl} className="flex-1 h-8 filter invert" />
             <button disabled={submitting} onClick={() => { setAudioUrl(null); setAudioBlob(null); setUploadedFile(null); }} className="text-red-400 hover:text-red-300 disabled:opacity-50">
@@ -154,7 +154,7 @@ export default function AudioUploadQuestionDisplay({ question, currentIndex, onN
             <button
               onClick={onPrev}
               disabled={submitting}
-              className="px-4 py-2.5 text-xs md:px-8 md:py-4 md:text-base bg-white hover:bg-slate-50 text-slate-600 font-bold rounded-lg md:rounded-2xl border-2 border-slate-200 hover:border-slate-300 transition-all active:scale-95 disabled:opacity-50"
+              className="px-4 py-2.5 text-xs md:px-8 md:py-4 md:text-base bg-white hover:bg-slate-50 text-slate-600 font-bold rounded md:rounded border-2 border-slate-200 hover:border-slate-300 transition-all active:scale-95 disabled:opacity-50"
             >
               ← Previous
             </button>
@@ -164,7 +164,7 @@ export default function AudioUploadQuestionDisplay({ question, currentIndex, onN
           <button
             onClick={handleSend}
             disabled={!audioUrl || submitting || disabled}
-            className={`px-6 py-2.5 text-xs md:px-10 md:py-4 md:text-base rounded-lg md:rounded-2xl font-bold flex items-center justify-center gap-2 transition-all ${audioUrl && !submitting ? 'bg-blue-500 text-white shadow-xl shadow-blue-200 hover:bg-blue-600 active:scale-[0.98]' : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+            className={`px-6 py-2.5 text-xs md:px-10 md:py-4 md:text-base rounded md:rounded font-bold flex items-center justify-center gap-2 transition-all ${audioUrl && !submitting ? 'bg-blue-500 text-white shadow-xl shadow-blue-200 hover:bg-blue-600 active:scale-[0.98]' : 'bg-slate-100 text-slate-400 cursor-not-allowed'
               }`}
           >
             <Send size={18} />

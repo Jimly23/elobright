@@ -9,7 +9,7 @@ export default function UserLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex h-screen bg-gray-50 overflow-hidden font-satoshi">
+    <div className="flex h-screen bg-gray-50 overflow-hidden font-sans">
       {/* Sidebar - Desktop */}
       <UserSidebar />
 

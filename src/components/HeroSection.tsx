@@ -1,134 +1,114 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
-import { Sparkles, Check, BookOpen } from 'lucide-react'
+import {
+  ArrowRight,
+  FileText,
+  GraduationCap,
+  Headphones,
+  Mic,
+} from 'lucide-react'
 import Button from '@/src/components/ui/Button'
+
+const avatars = [
+  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=80&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=80&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=80&auto=format&fit=crop',
+]
+
+const skillChips = [
+  { icon: FileText, color: 'text-blue-600', rotate: '-rotate-6' },
+  { icon: GraduationCap, color: 'text-indigo-600', rotate: 'rotate-3' },
+  { icon: Mic, color: 'text-sky-500', rotate: '-rotate-3' },
+  { icon: Headphones, color: 'text-emerald-500', rotate: 'rotate-6' },
+]
 
 const HeroSection = () => {
   return (
-    <section className="relative pt-16 pb-24 px-4 overflow-hidden bg-white">
-      {/* Decorative Background Blurs */}
-      <div className="absolute top-0 left-0 -translate-x-1/2 w-[500px] h-[500px] bg-blue-100/50 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-20 right-0 translate-x-1/3 w-[400px] h-[400px] bg-blue-50 rounded-full blur-[100px] pointer-events-none" />
+    <section className="relative overflow-hidden bg-white pb-28 pt-24">
+      {/* Soft glow behind the headline */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute left-1/2 top-0 h-[460px] w-[760px] -translate-x-1/2 rounded-full bg-blue-50 blur-[120px]" />
+      </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto text-center">
-        <div className="relative ps-[60px] inline-flex items-center gap-2 px-3 py-2 mb-8 bg-[#111] rounded-full border border-gray-800 shadow-2xl">
-          <div className="absolute left-0 -bottom-[1px] flex items-center justify-center">
-            <Image
-              src="/logo/maskot.png"
-              alt="Logo"
-              width={60}
-              height={60}
-              className="object-contain"
-            />
+      {/* Halftone dot decorations on both sides */}
+      <div
+        className="pointer-events-none absolute inset-y-0 left-0 w-[16%] min-w-[110px] opacity-70"
+        style={{
+          backgroundImage: 'radial-gradient(#bfdbfe 1.6px, transparent 1.6px)',
+          backgroundSize: '14px 14px',
+          maskImage: 'linear-gradient(to right, black, transparent)',
+          WebkitMaskImage: 'linear-gradient(to right, black, transparent)',
+        }}
+      />
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 w-[16%] min-w-[110px] opacity-70"
+        style={{
+          backgroundImage: 'radial-gradient(#bfdbfe 1.6px, transparent 1.6px)',
+          backgroundSize: '14px 14px',
+          maskImage: 'linear-gradient(to left, black, transparent)',
+          WebkitMaskImage: 'linear-gradient(to left, black, transparent)',
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
+        {/* Social proof badge */}
+        <div className="inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white/90 py-1.5 pl-2 pr-5 shadow-sm backdrop-blur">
+          <div className="flex -space-x-2">
+            {avatars.map((src, index) => (
+              <img
+                key={index}
+                src={src}
+                alt=""
+                loading="lazy"
+                className="h-7 w-7 rounded-full border-2 border-white object-cover"
+              />
+            ))}
           </div>
-          <span className="text-white text-[11px] font-bold tracking-wide uppercase pr-1">
-            Advanced English Test
+          <span className="text-sm text-slate-500">
+            <span className="font-extrabold text-slate-900">10,000+</span> learners
+            certified
           </span>
         </div>
 
-        {/* Main Title */}
-        <h1 className="text-5xl md:text-7xl font-extrabold text-slate-900 leading-[1.1] mb-8 tracking-tight">
-          Online English <br />
-          <span className="relative inline-block mt-3">
-            <span className="absolute hidden md:block inset-x-[-10px] inset-y-0 bg-blue-100 rounded -rotate-1" />
-            <span className="relative px-2">Certification Test</span>
-            <span className="absolute hidden md:block -right-8 -top-2 bg-blue-500 text-[10px] text-white px-1.5 py-0.5 rounded-md font-black rotate-12 shadow-sm">
-              Elo
-            </span>
-          </span>
+        {/* Headline with inline skill chips */}
+        <h1 className="mx-auto mt-9 max-w-4xl text-4xl font-extrabold leading-[1.06] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
+          A new{' '}
+          <span className="mx-1 inline-flex translate-y-1 items-center -space-x-2 align-middle">
+            {skillChips.map(({ icon: Icon, color, rotate }, index) => (
+              <span
+                key={index}
+                className={`flex h-11 w-11 items-center justify-center rounded border border-slate-200 bg-white shadow-[0_10px_24px_-10px_rgba(15,23,42,0.45)] sm:h-14 sm:w-14 lg:h-16 lg:w-16 lg:rounded ${rotate}`}
+              >
+                <Icon
+                  className={`h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7 ${color}`}
+                  strokeWidth={2.2}
+                />
+              </span>
+            ))}
+          </span>{' '}
+          English test every day. You never stop improving.
         </h1>
 
-        {/* Features */}
-        <div className="flex flex-wrap justify-center gap-8 mb-12">
-          {['Reliable', 'Accessible', 'Free'].map((item) => (
-            <div key={item} className="flex items-center gap-2 text-slate-500 text-sm md:text-base">
-              <Check size={20} className="text-blue-500 stroke-[3px]" />
-              <span className="font-medium">It's <span className="text-slate-900 font-bold">{item}</span></span>
-            </div>
-          ))}
-        </div>
+        <p className="mx-auto mt-8 max-w-2xl text-base font-medium leading-relaxed text-slate-500 md:text-lg">
+          Take a test once. Elobright scores your reading, listening, writing, and
+          speaking, builds a personalized certificate, and tracks your progress on
+          every device — on your schedule.
+        </p>
 
-        {/* Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
+        <div className="mt-10 flex flex-col items-center">
           <Link href="/signup">
-            <Button size="lg" className="group w-full sm:w-auto hover:-translate-y-1">
-              Get Access <Sparkles size={18} className="group-hover:animate-pulse" />
+            <Button size="lg" className="group hover:-translate-y-1">
+              Start your first test
+              <ArrowRight
+                size={18}
+                className="transition-transform group-hover:translate-x-1"
+              />
             </Button>
           </Link>
-          {/* <Link href="/sertification/english-test">
-            <Button variant="secondary" size="lg" className="w-full sm:w-auto">
-              Try Now
-            </Button>
-          </Link> */}
+          <p className="mt-4 text-xs font-medium text-slate-400">
+            No credit card needed. Setup takes about a minute.
+          </p>
         </div>
-
-        {/* App Mockup UI */}
-        <div className="relative max-w-5xl mx-auto group -mb-[150px]">
-          <div className="absolute -inset-1 bg-[#edf2f7] rounded-[40px] blur-sm px-1" />
-          <div className="relative bg-[#edf2f7] backdrop-blur-xl border border-white rounded-[32px] p-4 md:p-8 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] overflow-hidden">
-            {/* Mockup Header */}
-            <div className="flex items-center justify-between mb-10 bg-white p-3 rounded-2xl">
-              <div className="flex items-center gap-4">
-                <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
-                  <BookOpen size={24} />
-                </div>
-                <div className="flex flex-col items-start">
-                  <span className="text-sm font-bold text-slate-800">Reading</span>
-                  <div className="w-24 md:w-48 h-2 bg-gray-100 rounded-full mt-1 overflow-hidden">
-                    <div className="w-1/3 h-full bg-blue-500" />
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-4 text-slate-400 font-bold text-sm">
-                <span>01/35</span>
-                <div className="hidden sm:block h-6 w-[1px] bg-gray-200" />
-                <span className="hidden sm:block text-blue-500">15:43 min</span>
-              </div>
-            </div>
-
-            {/* Mockup Question Area */}
-            <div className="bg-white rounded-3xl p-6 md:p-10 text-left relative">
-              <span className="inline-block px-3 py-1 bg-blue-100 text-blue-700 text-[10px] font-black rounded-lg mb-6 tracking-widest uppercase">Question 01</span>
-              <p className="text-xl md:text-2xl font-bold text-slate-800 mb-10 max-w-2xl leading-relaxed">
-                She always wakes up early and finishes her homework before school. She is a <span className="text-blue-500 underline decoration-2 underline-offset-4">____</span> student
-              </p>
-
-              {/* Play Button Overlay */}
-              <div className="absolute z-10 inset-0 flex items-center justify-center pointer-events-none">
-                <Button size="iconLg" className="bg-blue-500 text-white shadow-2xl shadow-blue-300 pointer-events-auto transform hover:scale-110">
-                  <div className="ml-1 w-0 h-0 border-t-[12px] border-t-transparent border-l-[20px] border-l-white border-b-[12px] border-b-transparent" />
-                </Button>
-              </div>
-
-              {/* Options List */}
-              <div className="grid gap-4 max-w-md opacity-40">
-                {['lazy', 'careless', 'responsible'].map((opt) => (
-                  <div key={opt} className="flex items-center gap-4 p-4 border border-gray-100 rounded-2xl bg-white shadow-sm">
-                    <div className="w-5 h-5 border-2 border-gray-200 rounded-full" />
-                    <span className="font-semibold text-slate-600 uppercase tracking-wide text-sm">{opt}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="absolute left-0 right-0 h-[800px] bottom-0 bg-gradient-to-t from-blue-300 to-transparent">
-        <Image
-          src="/assets/awan.png"
-          alt="Logo"
-          width={600}
-          height={600}
-          className="object-contain absolute bottom-0 right-0"
-        />
-        <Image
-          src="/assets/awan.png"
-          alt="Logo"
-          width={600}
-          height={600}
-          className="object-contain absolute bottom-0 -left-20"
-        />
       </div>
     </section>
   )

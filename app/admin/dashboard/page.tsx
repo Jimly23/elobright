@@ -10,7 +10,7 @@ export default function AdminDashboard() {
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         {/* Stat Widgets */}
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+        <div className="bg-white p-6 rounded shadow-sm border border-slate-100 flex flex-col justify-between">
           <span className="text-slate-500 text-sm font-medium">Total Pengguna</span>
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-3xl font-bold text-slate-900">1,248</span>
@@ -18,14 +18,14 @@ export default function AdminDashboard() {
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+        <div className="bg-white p-6 rounded shadow-sm border border-slate-100 flex flex-col justify-between">
           <span className="text-slate-500 text-sm font-medium">Ujian Aktif</span>
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-3xl font-bold text-slate-900">8</span>
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+        <div className="bg-white p-6 rounded shadow-sm border border-slate-100 flex flex-col justify-between">
           <span className="text-slate-500 text-sm font-medium">Ujian Diikuti (Hari Ini)</span>
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-3xl font-bold text-slate-900">142</span>
@@ -33,7 +33,7 @@ export default function AdminDashboard() {
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+        <div className="bg-white p-6 rounded shadow-sm border border-slate-100 flex flex-col justify-between">
           <span className="text-slate-500 text-sm font-medium">Kesehatan Sistem</span>
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-3xl font-bold text-green-600">99.9%</span>
@@ -41,14 +41,14 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 min-h-[400px]">
+      <div className="bg-white rounded shadow-sm border border-slate-100 p-6 min-h-[400px]">
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-lg font-bold text-slate-900">Pendaftaran Pengguna Terbaru</h3>
           <Button variant="ghost" className="text-sm text-blue-600 font-medium hover:text-blue-700">Lihat Semua</Button>
         </div>
         
         {/* Placeholder for table */}
-        <div className="border border-slate-100 rounded-lg overflow-hidden">
+        <div className="border border-slate-100 rounded overflow-hidden">
           <table className="w-full text-left text-sm text-gray-500">
             <thead className="bg-slate-50 text-slate-700 font-medium border-b border-slate-100">
               <tr>
