@@ -2,7 +2,6 @@ import Link from 'next/link';
 import {
   ArrowRight,
   CalendarCheck,
-  Check,
   MessageSquare,
   Sparkles,
   Star,
@@ -135,39 +134,13 @@ const EloClubSection = () => {
             </div>
 
             {/* Visual */}
-            <div className="relative min-h-[320px] lg:min-h-full">
+            <div className="relative aspect-[4/5] lg:aspect-auto lg:min-h-full">
               <img
-                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop"
+                src="/assets/eloclub.png"
                 alt="Elo Club members practising English together"
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-slate-900/10 to-transparent lg:bg-gradient-to-l lg:from-transparent lg:via-transparent lg:to-transparent" />
-
-              <span className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-emerald-50/95 px-3 py-1.5 text-[10px] font-black uppercase tracking-wide text-emerald-600 shadow-sm backdrop-blur">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-                Free to join
-              </span>
-
-              <div className="absolute bottom-5 left-5 right-5 rounded border border-white/60 bg-white/95 p-4 shadow-xl backdrop-blur sm:right-auto sm:max-w-xs">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-blue-50 text-blue-600">
-                    <CalendarCheck size={18} />
-                  </span>
-                  <div>
-                    <p className="text-[10px] font-black uppercase tracking-wide text-slate-400">
-                      Next session
-                    </p>
-                    <p className="text-sm font-bold text-slate-900">
-                      Tuesday · 7:00 PM WIB
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-3 flex items-center gap-2 border-t border-slate-100 pt-3 text-[11px] font-semibold text-slate-500">
-                  <Check size={13} className="text-emerald-500" />
-                  Beginner friendly · speaking only
-                </div>
-              </div>
             </div>
           </div>
         </div>

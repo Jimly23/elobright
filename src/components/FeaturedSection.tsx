@@ -17,6 +17,7 @@ const testCards = [
       'Official-style certificate',
     ],
     href: '/english-test/toefl',
+    image: '/assets/toefl.png',
   },
   {
     title: 'IELTS Test',
@@ -32,6 +33,7 @@ const testCards = [
       'Personal feedback report',
     ],
     href: '/english-test/ielts',
+    image: '/assets/ielts.png',
   },
 ];
 
@@ -59,32 +61,15 @@ export default function FeaturedSection() {
               key={test.type}
               className="group flex h-full flex-col overflow-hidden rounded border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-200/60"
             >
-              {/* Minimal document illustration */}
-              <div className="relative flex h-56 items-center justify-center overflow-hidden border-b border-slate-100 bg-slate-50">
-                <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:18px_18px] opacity-70" />
+              {/* Test banner image */}
+              <div className="relative aspect-video w-full overflow-hidden border-b border-slate-100 bg-slate-50">
+                <img
+                  src={test.image}
+                  alt={test.title}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
 
-                <div className="relative h-40 w-44">
-                  <div className="absolute left-1/2 top-4 h-32 w-24 -translate-x-1/2 -rotate-6 rounded border border-slate-200 bg-white/70" />
-                  <div className="absolute left-1/2 top-4 h-32 w-24 -translate-x-1/2 rotate-6 rounded border border-slate-200 bg-white/70" />
-
-                  <div className="absolute left-1/2 top-0 z-10 flex h-36 w-28 -translate-x-1/2 flex-col rounded border border-slate-200 bg-white p-4 shadow-md shadow-slate-200/70">
-                    <span className="text-lg font-black tracking-wide text-slate-300">
-                      {test.type}
-                    </span>
-                    <div className="mt-4 space-y-2">
-                      <div className="h-1.5 w-full rounded bg-slate-100" />
-                      <div className="h-1.5 w-5/6 rounded bg-slate-100" />
-                      <div className="h-1.5 w-full rounded bg-slate-100" />
-                      <div className="h-1.5 w-2/3 rounded bg-slate-100" />
-                    </div>
-                    <span className="mt-auto inline-flex w-fit items-center gap-1 rounded bg-blue-50 px-2 py-1 text-[8px] font-black uppercase tracking-wide text-blue-600">
-                      <Check size={9} strokeWidth={3} />
-                      Certified
-                    </span>
-                  </div>
-                </div>
-
-                <span className="absolute right-5 top-5 rounded border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold text-slate-500 shadow-sm">
+                <span className="absolute right-4 top-4 rounded border border-slate-200 bg-white/95 px-2.5 py-1 text-[10px] font-bold text-slate-600 shadow-sm backdrop-blur-sm">
                   {test.tag}
                 </span>
               </div>

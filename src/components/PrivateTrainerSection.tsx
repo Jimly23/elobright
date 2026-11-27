@@ -2,10 +2,7 @@ import Link from 'next/link';
 import {
   ArrowRight,
   ArrowUpRight,
-  Briefcase,
   CalendarCheck,
-  GraduationCap,
-  Languages,
   Sparkles,
   Star,
 } from 'lucide-react';
@@ -13,7 +10,10 @@ import { TRAINERS } from '@/src/constants/trainers';
 
 export default function PrivateTrainerSection() {
   return (
-    <section className="relative overflow-hidden bg-[#f8fbff] py-20">
+    <section
+      id="private-trainers"
+      className="relative overflow-hidden bg-[#f8fbff] py-20"
+    >
       {/* Decoration */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-blue-200/30 blur-[110px]" />
@@ -49,8 +49,9 @@ export default function PrivateTrainerSection() {
         {/* Trainer cards */}
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {TRAINERS.map((trainer) => (
-            <article
+            <Link
               key={trainer.id}
+              href={`/trainers/${trainer.slug}`}
               className="group flex h-full flex-col overflow-hidden rounded border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-xl hover:shadow-blue-100/50"
             >
               {/* Photo */}
@@ -93,38 +94,9 @@ export default function PrivateTrainerSection() {
                 <h3 className="text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-blue-600">
                   {trainer.name}
                 </h3>
-                <p className="mt-1 text-xs font-bold text-blue-600">
+                <p className="mt-1 mb-5 text-xs font-bold text-blue-600">
                   {trainer.role}
                 </p>
-
-                <div className="mt-4 space-y-2 text-[11px] font-semibold text-slate-500">
-                  <p className="flex items-start gap-2">
-                    <GraduationCap
-                      size={14}
-                      className="mt-px shrink-0 text-blue-500"
-                    />
-                    {trainer.education}
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <Briefcase size={14} className="shrink-0 text-blue-500" />
-                    {trainer.experience} experience
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <Languages size={14} className="shrink-0 text-blue-500" />
-                    {trainer.languages}
-                  </p>
-                </div>
-
-                <div className="mt-4 mb-5 flex flex-wrap gap-1.5">
-                  {trainer.expertise.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded border border-slate-100 bg-slate-50 px-2 py-1 text-[10px] font-bold text-slate-600"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
 
                 <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
                   <div>
@@ -135,16 +107,13 @@ export default function PrivateTrainerSection() {
                       {trainer.sessions}
                     </p>
                   </div>
-                  <Link
-                    href="/english-club"
-                    className="inline-flex items-center gap-1 rounded bg-slate-900 px-3.5 py-2 text-[11px] font-bold text-white transition-colors hover:bg-blue-600"
-                  >
-                    Book
+                  <span className="inline-flex items-center gap-1 rounded bg-slate-900 px-3.5 py-2 text-[11px] font-bold text-white transition-colors group-hover:bg-blue-600">
+                    View Sessions
                     <ArrowUpRight size={13} />
-                  </Link>
+                  </span>
                 </div>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
 
